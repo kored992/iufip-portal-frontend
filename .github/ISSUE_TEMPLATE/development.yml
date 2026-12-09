@@ -1,0 +1,21 @@
+name: Development task
+description: IUFIP milestone task
+title: "[M?-FE/BE/SH/QA-??] "
+body:
+  - type: textarea
+    attributes:
+      label: Objective and requirements
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Dependencies and reference documents
+  - type: textarea
+    attributes:
+      label: Acceptance criteria
+      placeholder: "- [ ] Observable outcome"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Testing and known limitations

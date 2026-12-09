@@ -1,26 +1,160 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* IUFIP Brand & Surface Palette (Light Mode Only) */
+  --iufip-navy: #102a56;
+  --iufip-blue: #2459a6;
+  --iufip-black: #111111;
+  --iufip-page: #f1f4f8;
+  --iufip-white: #ffffff;
+  --iufip-red: #c62828;
+  --iufip-input-bg: #e9edf3;
+  --iufip-text: #172033;
+  --iufip-text-secondary: #475569;
+  --iufip-text-muted: #64748b;
+  --iufip-selected: #e4edfa;
+  --iufip-row-alt: #f7f8fa;
+
+  /* Semantic Colours (Solid / Tint / Foreground) */
+  --iufip-success: #15803d;
+  --iufip-success-tint: #dcfce7;
+  --iufip-success-fg: #166534;
+  --iufip-warning: #b45309;
+  --iufip-warning-tint: #fef3c7;
+  --iufip-warning-fg: #92400e;
+  --iufip-error: #b91c1c;
+  --iufip-error-tint: #fee2e2;
+  --iufip-error-fg: #991b1b;
+  --iufip-info: #1d4ed8;
+  --iufip-info-tint: #dbeafe;
+  --iufip-info-fg: #1e40af;
+
+  /* Shell & Layout Dimensions */
+  --iufip-sidebar-width: 256px;
+  --iufip-sidebar-collapsed: 72px;
+  --iufip-topbar-height: 64px;
+  --iufip-radius-pill: 9999px;
+
+  /* shadcn/ui Semantic Token Mapping */
+  --background: #f1f4f8;
+  --foreground: #111111;
+
+  --card: #ffffff;
+  --card-foreground: #111111;
+
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+
+  /* Primary Actions (Navy) & Secondary Interactive (Blue) */
+  --primary: #102a56;
+  --primary-foreground: #ffffff;
+
+  --secondary: #2459a6;
+  --secondary-foreground: #ffffff;
+
+  --muted: #eef2f6;
+  --muted-foreground: #4b5563;
+
+  --accent: #e2e8f0;
+  --accent-foreground: #102a56;
+
+  --destructive: #c62828;
+  --destructive-foreground: #ffffff;
+
+  /* Borderless Cards, Filled Grey Inputs & Visible Focus Ring */
+  --border: #e2e8f0;
+  --input: #eef2f6;
+  --ring: #2459a6;
+
+  --radius: 0.75rem;
+
+  /* Collapsible Navy Sidebar Tokens */
+  --sidebar: #102a56;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #2459a6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(255, 255, 255, 0.12);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #ffffff;
 }
 
 @theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Direct Utility Classes (e.g., bg-iufip-navy, text-iufip-blue) */
+  --color-iufip-navy: var(--iufip-navy);
+  --color-iufip-blue: var(--iufip-blue);
+  --color-iufip-black: var(--iufip-black);
+  --color-iufip-page: var(--iufip-page);
+  --color-iufip-white: var(--iufip-white);
+  --color-iufip-red: var(--iufip-red);
+
+  /* shadcn/ui Theme Bindings */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-iufip-blue selection:text-white;
+  }
+
+  /* Accessible Visible Focus Indicators */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-iufip-blue;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* IUFIP Reusable Component Utilities */
+@layer components {
+  /* Flat, borderless white cards */
+  .iufip-card {
+    @apply bg-card text-card-foreground rounded-xl border-0 shadow-none p-6;
+  }
+
+  /* Filled grey inputs with no harsh default outline */
+  .iufip-input {
+    @apply bg-input text-foreground rounded-lg border-0 px-3.5 py-2.5 text-sm placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-iufip-blue;
+  }
+
+  /* Pill-shaped primary action button */
+  .iufip-btn-pill {
+    @apply rounded-full px-5 py-2.5 text-sm font-medium transition-colors;
+  }
+
+  /* Alternating subtle table rows */
+  .iufip-table-row {
+    @apply even:bg-[#F8FAFC] odd:bg-white hover:bg-[#EEF2F6]/70 transition-colors;
+  }
 }

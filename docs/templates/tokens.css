@@ -1,0 +1,15 @@
+:root {
+  --iufip-navy: #102A56;
+  --iufip-primary: #2459A6;
+  --iufip-create: #111111;
+  --iufip-background: #F1F4F8;
+  --iufip-surface: #FFFFFF;
+  --iufip-input: #E9EDF3;
+  --iufip-text: #172033;
+  --iufip-selected: #E4EDFA;
+  --iufip-sidebar-width: 256px;
+  --iufip-sidebar-collapsed: 72px;
+  --iufip-topbar-height: 64px;
+  --iufip-radius-pill: 9999px;
+}
+/* Starter subset; complete token catalogue in docs/DESIGN_SYSTEM.md. */

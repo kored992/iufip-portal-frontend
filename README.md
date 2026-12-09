@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IUFIP E-Portal (Frontend)
+
+Responsive web portal for **IUFIP International** (University Institute for Professional Training and Immersion), built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS**, and **shadcn/ui**, supporting **English** and **French** (`EN` / `FR`).
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — Start the Next.js development server
+- `npm run build` — Build for production
+- `npm run start` — Start the production server
+- `npm run lint` — Run ESLint
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+- `src/` — Application source code (App Router, feature modules, shared UI components)
+- `messages/` — English and French localization message catalogs
+- `docs/` — Architecture, design system, frontend rules, Phase 1 plan, and task register
+  - `docs/DESIGN_SYSTEM.md` — Approved visual identity, palette, typography, spacing, and shell standards
+  - `docs/ARCHITECTURE.md` — Frontend architecture and module boundaries
+  - `docs/FRONTEND_RULES.md` — Coding, state, networking, and UI rules
+  - `docs/IMPLEMENTATION_CHECKLIST.md` — Acceptance and quality checklist
+  - `docs/PHASE1_PLAN.md` & `docs/phase1-task-register.csv` — Phase 1 milestones (M1–M5) and task register
+  - `docs/contracts/` — Draft OpenAPI specification (`openapi.yaml`) and endpoint inventory (`ENDPOINT_INVENTORY.md`)
+  - `docs/templates/` — `tokens.css` and `feature-checklist.md`
+- `.agents/skills/` — Specialized AI development skills (11 frontend + 5 shared)
+- `.github/` — Pull request and issue templates
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## AI Skills Catalogue
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All skills live in `.agents/skills/<skill-name>/SKILL.md`:
 
-## Deploy on Vercel
+### Frontend Skills
+- `iufip-design-system` — Visual styling, tokens, or new screens
+- `iufip-ui-components` — Shared UI or component variants
+- `iufip-frontend-architecture` — Routes, features, or state
+- `iufip-responsive-design` — Layout or mobile navigation
+- `iufip-api-integration` — Network requests or mocks
+- `iufip-forms-validation` — Forms or multi-step journeys
+- `iufip-accessibility` — Interactive UI or accessibility review
+- `iufip-localization` — User-facing strings or locale formatting
+- `iufip-animation` — Transitions or feedback
+- `iufip-frontend-testing` — Tests or bug fixes
+- `iufip-performance` — Slow screens or large datasets
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Shared Skills
+- `iufip-code-review` — Reviewing changes
+- `iufip-documentation` — Changing standards or contracts
+- `iufip-git-workflow` — Branching, commits, or pull requests
+- `iufip-integration-testing` — Cross-repository user journeys
+- `iufip-task-execution` — Implementing a milestone issue
