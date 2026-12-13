@@ -286,5 +286,29 @@
     "empty": "No assignments found",
     "emptyDescription": "Assign a teacher to a course to get started.",
     "loadError": "Failed to load assignments."
+  },
+  "requirements": {
+    "title": "Application Requirements",
+    "description": "Manage the documents applicants must upload.",
+    "add": "Add Requirement",
+    "addTitle": "Add New Requirement",
+    "name": "Requirement Name",
+    "descriptionLabel": "Description",
+    "mandatory": "Mandatory",
+    "optional": "Optional",
+    "allowedFileTypes": "Allowed File Types",
+    "maxSize": "Max Size (MB)",
+    "cancel": "Cancel",
+    "save": "Save",
+    "confirmRemove": "Are you sure you want to remove this requirement?",
+    "remove": "Remove",
+    "colName": "Requirement",
+    "colStatus": "Status",
+    "colTypes": "Allowed Types",
+    "colMaxSize": "Max Size",
+    "colActions": "Actions",
+    "empty": "No requirements found",
+    "emptyDescription": "Add a requirement to configure the application process.",
+    "loadError": "Failed to load requirements."
   }
 }

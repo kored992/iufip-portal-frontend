@@ -286,5 +286,29 @@
     "empty": "Aucune affectation trouvée",
     "emptyDescription": "Affectez un enseignant à un cours pour commencer.",
     "loadError": "Échec du chargement des affectations."
+  },
+  "requirements": {
+    "title": "Pièces requises",
+    "description": "Gérez les documents que les candidats doivent télécharger.",
+    "add": "Ajouter une pièce",
+    "addTitle": "Ajouter une nouvelle pièce",
+    "name": "Nom de la pièce",
+    "descriptionLabel": "Description",
+    "mandatory": "Obligatoire",
+    "optional": "Facultatif",
+    "allowedFileTypes": "Types de fichiers autorisés",
+    "maxSize": "Taille max (Mo)",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "confirmRemove": "Voulez-vous vraiment supprimer cette pièce ?",
+    "remove": "Supprimer",
+    "colName": "Pièce",
+    "colStatus": "Statut",
+    "colTypes": "Types autorisés",
+    "colMaxSize": "Taille max",
+    "colActions": "Actions",
+    "empty": "Aucune pièce trouvée",
+    "emptyDescription": "Ajoutez une pièce pour configurer le processus de candidature.",
+    "loadError": "Échec du chargement des pièces requises."
   }
 }
