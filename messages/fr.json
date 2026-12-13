@@ -24,6 +24,13 @@
     "english": "Anglais",
     "french": "Français"
   },
+  "pagination": {
+    "showing": "Affichage de {from} à {to} sur {total}",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "perPage": "Par page",
+    "pageOf": "Page {page} sur {total}"
+  },
   "nav": {
     "dashboard": "Vue d'ensemble",
     "applications": "Candidatures",
@@ -81,5 +88,64 @@
     "invalidCredentials": "Identifiant ou mot de passe incorrect.",
     "passwordMismatch": "Les mots de passe ne correspondent pas.",
     "passwordMinLength": "Le mot de passe doit contenir au moins 8 caractères."
+  },
+  "roles": {
+    "APPLICANT": "Candidat",
+    "STUDENT": "Étudiant",
+    "TEACHER": "Enseignant",
+    "ADMISSIONS": "Admissions et inscriptions",
+    "ACADEMIC_AFFAIRS": "Affaires académiques",
+    "ACCOUNTING": "Comptabilité",
+    "MANAGEMENT": "Direction",
+    "TECH_ADMIN": "Administrateur technique"
+  },
+  "status": {
+    "ACTIVE": "Actif",
+    "INVITED": "Invité",
+    "DEACTIVATED": "Désactivé"
+  },
+  "users": {
+    "title": "Utilisateurs et rôles",
+    "description": "Invitez des membres du personnel et gérez leurs rôles et accès.",
+    "invite": "Inviter un utilisateur",
+    "inviteTitle": "Inviter un nouvel utilisateur",
+    "inviteDescription": "Un lien d'activation sera envoyé à cette adresse e-mail.",
+    "emailLabel": "Adresse e-mail",
+    "emailPlaceholder": "nom@iufip.edu",
+    "invalidEmail": "Saisissez une adresse e-mail valide.",
+    "roleLabel": "Rôle",
+    "rolePlaceholder": "Sélectionnez un rôle",
+    "sendInvitation": "Envoyer l'invitation",
+    "inviting": "Envoi en cours...",
+    "inviteSuccess": "Invitation envoyée à {email}.",
+    "inviteDuplicate": "Un utilisateur avec cette adresse e-mail existe déjà.",
+    "resendInvitation": "Renvoyer l'invitation",
+    "resendSuccess": "Invitation renvoyée à {email}.",
+    "editRole": "Modifier le rôle",
+    "editRoleTitle": "Modifier le rôle de l'utilisateur",
+    "editRoleDescription": "Changez le rôle attribué à {name}.",
+    "roleUpdated": "Rôle mis à jour pour {name}.",
+    "deactivate": "Désactiver",
+    "reactivate": "Réactiver",
+    "deactivateTitle": "Désactiver l'utilisateur",
+    "deactivateDescription": "{name} perdra immédiatement l'accès au portail. Vous pourrez réactiver le compte plus tard.",
+    "reactivateTitle": "Réactiver l'utilisateur",
+    "reactivateDescription": "{name} retrouvera l'accès au portail.",
+    "userDeactivated": "{name} a été désactivé.",
+    "userReactivated": "{name} a été réactivé.",
+    "searchPlaceholder": "Rechercher par nom ou e-mail",
+    "statusLabel": "Statut",
+    "allStatuses": "Tous les statuts",
+    "allRoles": "Tous les rôles",
+    "colName": "Nom",
+    "colEmail": "E-mail",
+    "colRole": "Rôle",
+    "colStatus": "Statut",
+    "colLastLogin": "Dernière connexion",
+    "colActions": "Actions",
+    "neverLoggedIn": "Jamais connecté",
+    "loadError": "Impossible de charger les utilisateurs.",
+    "emptyUsers": "Aucun utilisateur ne correspond à vos filtres",
+    "emptyUsersDescription": "Ajustez votre recherche ou vos filtres, ou invitez un nouvel utilisateur."
   }
 }

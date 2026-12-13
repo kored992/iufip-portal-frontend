@@ -24,6 +24,7 @@
     "english": "English",
     "french": "French"
   },
+
   "nav": {
     "dashboard": "Overview",
     "applications": "Applications",
@@ -81,5 +82,64 @@
     "invalidCredentials": "Invalid email/student ID or password.",
     "passwordMismatch": "Passwords do not match.",
     "passwordMinLength": "Password must be at least 8 characters."
+  },
+  "roles": {
+    "APPLICANT": "Applicant",
+    "STUDENT": "Student",
+    "TEACHER": "Teacher",
+    "ADMISSIONS": "Admissions & Registration",
+    "ACADEMIC_AFFAIRS": "Academic Affairs",
+    "ACCOUNTING": "Accounting",
+    "MANAGEMENT": "Management",
+    "TECH_ADMIN": "Technical Administrator"
+  },
+  "status": {
+    "ACTIVE": "Active",
+    "INVITED": "Invited",
+    "DEACTIVATED": "Deactivated"
+  },
+  "users": {
+    "title": "Users & roles",
+    "description": "Invite staff members and manage their roles and access.",
+    "invite": "Invite user",
+    "inviteTitle": "Invite a new user",
+    "inviteDescription": "An activation link will be sent to this email address.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "name@iufip.edu",
+    "invalidEmail": "Enter a valid email address.",
+    "roleLabel": "Role",
+    "rolePlaceholder": "Select a role",
+    "sendInvitation": "Send invitation",
+    "inviting": "Sending...",
+    "inviteSuccess": "Invitation sent to {email}.",
+    "inviteDuplicate": "A user with this email already exists.",
+    "resendInvitation": "Resend invitation",
+    "resendSuccess": "Invitation resent to {email}.",
+    "editRole": "Edit role",
+    "editRoleTitle": "Edit user role",
+    "editRoleDescription": "Change the role assigned to {name}.",
+    "roleUpdated": "Role updated for {name}.",
+    "deactivate": "Deactivate",
+    "reactivate": "Reactivate",
+    "deactivateTitle": "Deactivate user",
+    "deactivateDescription": "{name} will immediately lose access to the portal. You can reactivate the account later.",
+    "reactivateTitle": "Reactivate user",
+    "reactivateDescription": "{name} will regain access to the portal.",
+    "userDeactivated": "{name} has been deactivated.",
+    "userReactivated": "{name} has been reactivated.",
+    "searchPlaceholder": "Search by name or email",
+    "statusLabel": "Status",
+    "allStatuses": "All statuses",
+    "allRoles": "All roles",
+    "colName": "Name",
+    "colEmail": "Email",
+    "colRole": "Role",
+    "colStatus": "Status",
+    "colLastLogin": "Last login",
+    "colActions": "Actions",
+    "neverLoggedIn": "Never signed in",
+    "loadError": "Could not load users.",
+    "emptyUsers": "No users match your filters",
+    "emptyUsersDescription": "Try adjusting your search or filters, or invite a new user."
   }
 }
