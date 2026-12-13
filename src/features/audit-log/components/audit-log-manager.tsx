@@ -1,4 +1,4 @@
-"use client";
+ï»¿"use client";
 
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -50,7 +50,6 @@ export function AuditLogManager() {
 
   const [searchInput, setSearchInput] = React.useState(search);
 
-  // Debounce search
   React.useEffect(() => {
     if (searchInput === "") {
       if (search !== "") updateParams({ search: "", page: "1" });
@@ -109,7 +108,7 @@ export function AuditLogManager() {
             <span className="text-xs text-[var(--iufip-text-secondary)]">{log.targetEmail}</span>
           </div>
         ) : (
-          <span className="text-[var(--iufip-text-secondary)]">—</span>
+          <span className="text-[var(--iufip-text-secondary)]">â€”</span>
         ),
     },
     {
@@ -117,7 +116,7 @@ export function AuditLogManager() {
       header: t("colIp"),
       cell: (log) => (
         <span className="tabular-nums text-[var(--iufip-text-secondary)]">
-          {log.ipAddress || "—"}
+          {log.ipAddress || "â€”"}
         </span>
       ),
     },

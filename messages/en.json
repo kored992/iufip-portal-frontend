@@ -22,9 +22,15 @@
     "forbiddenDescription": "You do not have permission to view this page.",
     "language": "Language",
     "english": "English",
-    "french": "French"
+    "french": "French",
+    "pagination": {
+      "showing": "Showing {from} to {to} of {total} results",
+      "perPage": "Rows per page",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {total}"
+    }
   },
-
   "nav": {
     "dashboard": "Overview",
     "applications": "Applications",
@@ -53,7 +59,8 @@
     "logoutConfirmTitle": "Confirm logout",
     "logoutConfirmDescription": "Are you sure you want to sign out of your IUFIP session?",
     "notifications": "Notifications",
-    "profile": "Profile"
+    "profile": "Profile",
+    "academicYears": "Academic Years"
   },
   "auth": {
     "signInTitle": "Sign in to IUFIP",
@@ -233,5 +240,31 @@
     "ACTIVE": "Active",
     "ON_LEAVE": "On Leave",
     "TERMINATED": "Terminated"
+  },
+  "curriculum": {
+    "title": "Curriculum Builder",
+    "description": "Define the courses for each department and level.",
+    "add": "Add Course",
+    "addTitle": "Add New Course",
+    "code": "Course Code",
+    "courseTitle": "Course Title",
+    "credits": "Credits",
+    "department": "Department",
+    "level": "Level",
+    "semester": "Semester",
+    "firstSemester": "First Semester",
+    "secondSemester": "Second Semester",
+    "cancel": "Cancel",
+    "save": "Save",
+    "allDepartments": "All Departments",
+    "allLevels": "All Levels",
+    "colCode": "Code",
+    "colTitle": "Title",
+    "colCredits": "Credits",
+    "colLevel": "Level",
+    "colSemester": "Semester",
+    "empty": "No courses found",
+    "emptyDescription": "Add a course to build the curriculum.",
+    "loadError": "Failed to load curriculum."
   }
 }

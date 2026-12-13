@@ -22,14 +22,14 @@
     "forbiddenDescription": "Vous n'avez pas l'autorisation d'accéder à cette page.",
     "language": "Langue",
     "english": "Anglais",
-    "french": "Français"
-  },
-  "pagination": {
-    "showing": "Affichage de {from} à {to} sur {total}",
-    "previous": "Précédent",
-    "next": "Suivant",
-    "perPage": "Par page",
-    "pageOf": "Page {page} sur {total}"
+    "french": "Français",
+    "pagination": {
+      "showing": "Affichage de {from} à {to} sur {total} résultats",
+      "perPage": "Lignes par page",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "pageOf": "Page {page} sur {total}"
+    }
   },
   "nav": {
     "dashboard": "Vue d'ensemble",
@@ -59,7 +59,8 @@
     "logoutConfirmTitle": "Confirmer la déconnexion",
     "logoutConfirmDescription": "Voulez-vous vraiment vous déconnecter de votre session IUFIP ?",
     "notifications": "Notifications",
-    "profile": "Profil"
+    "profile": "Profil",
+    "academicYears": "Années académiques"
   },
   "auth": {
     "signInTitle": "Connexion à l'IUFIP",
@@ -239,5 +240,31 @@
     "ACTIVE": "Actif",
     "ON_LEAVE": "En congé",
     "TERMINATED": "Résilié"
+  },
+  "curriculum": {
+    "title": "Générateur de programme",
+    "description": "Définissez les cours pour chaque département et niveau.",
+    "add": "Ajouter un cours",
+    "addTitle": "Ajouter un nouveau cours",
+    "code": "Code du cours",
+    "courseTitle": "Titre du cours",
+    "credits": "Crédits",
+    "department": "Département",
+    "level": "Niveau",
+    "semester": "Semestre",
+    "firstSemester": "Premier semestre",
+    "secondSemester": "Deuxième semestre",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "allDepartments": "Tous les départements",
+    "allLevels": "Tous les niveaux",
+    "colCode": "Code",
+    "colTitle": "Titre",
+    "colCredits": "Crédits",
+    "colLevel": "Niveau",
+    "colSemester": "Semestre",
+    "empty": "Aucun cours trouvé",
+    "emptyDescription": "Ajoutez un cours pour construire le programme.",
+    "loadError": "Échec du chargement du programme."
   }
 }

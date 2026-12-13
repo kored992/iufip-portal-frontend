@@ -1,0 +1,75 @@
+import { HugeiconsIcon } from "@hugeicons/react";
+import { 
+  DashboardSquare01Icon, 
+  UserGroupIcon, 
+  Shield01Icon, 
+  Calendar03Icon, 
+  Building04Icon, 
+  TeacherIcon,
+  BookOpen01Icon
+} from "@hugeicons/core-free-icons";
+import type { ReactNode } from "react";
+
+export type UserRole =
+  | "APPLICANT"
+  | "STUDENT"
+  | "TEACHER"
+  | "ADMISSIONS"
+  | "ACADEMIC_AFFAIRS"
+  | "ACCOUNTING"
+  | "MANAGEMENT"
+  | "TECH_ADMIN";
+
+export interface NavItem {
+  key: string;
+  href: string;
+  icon: ReactNode;
+  roles: UserRole[];
+}
+
+const iconProps = { size: 20, variant: "stroke-rounded" as const };
+
+export const ROLE_NAV_ITEMS: NavItem[] = [
+  {
+    key: "dashboard",
+    href: "/dashboard",
+    icon: <HugeiconsIcon icon={DashboardSquare01Icon} {...iconProps} />,
+    roles: ["TECH_ADMIN", "MANAGEMENT", "ACADEMIC_AFFAIRS", "ADMISSIONS", "APPLICANT", "STUDENT", "TEACHER", "ACCOUNTING"],
+  },
+  {
+    key: "users",
+    href: "/dashboard/admin/users",
+    icon: <HugeiconsIcon icon={UserGroupIcon} {...iconProps} />,
+    roles: ["TECH_ADMIN", "MANAGEMENT"],
+  },
+  {
+    key: "auditLog",
+    href: "/dashboard/admin/audit-logs",
+    icon: <HugeiconsIcon icon={Shield01Icon} {...iconProps} />,
+    roles: ["TECH_ADMIN"],
+  },
+  {
+    key: "academicYears",
+    href: "/dashboard/admin/academic-years",
+    icon: <HugeiconsIcon icon={Calendar03Icon} {...iconProps} />,
+    roles: ["TECH_ADMIN", "MANAGEMENT", "ACADEMIC_AFFAIRS"],
+  },
+  {
+    key: "academicStructure",
+    href: "/dashboard/admin/academic-structure",
+    icon: <HugeiconsIcon icon={Building04Icon} {...iconProps} />,
+    roles: ["TECH_ADMIN", "MANAGEMENT", "ACADEMIC_AFFAIRS"],
+  },
+  {
+    key: "teachers",
+    href: "/dashboard/admin/teachers",
+    icon: <HugeiconsIcon icon={TeacherIcon} {...iconProps} />,
+    roles: ["TECH_ADMIN", "MANAGEMENT", "ACADEMIC_AFFAIRS"],
+  },
+  {
+    key: "curriculum",
+    href: "/dashboard/admin/curriculum",
+    icon: <HugeiconsIcon icon={BookOpen01Icon} {...iconProps} />,
+    roles: ["TECH_ADMIN", "MANAGEMENT", "ACADEMIC_AFFAIRS"],
+  },
+];

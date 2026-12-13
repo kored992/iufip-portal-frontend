@@ -103,7 +103,6 @@ export function AppShell({
         })}
       </nav>
 
-      {/* Mandatory bottom-anchored Logout control */}
       <div className="p-3">
         <button
           type="button"
@@ -121,7 +120,6 @@ export function AppShell({
 
   return (
     <div className="flex min-h-screen bg-[var(--iufip-page)]">
-      {/* Desktop Sidebar */}
       <aside
         className={cn(
           "hidden lg:block shrink-0 transition-all duration-200",
@@ -131,7 +129,6 @@ export function AppShell({
         <div className="sticky top-0 h-screen">{sidebarContent(false)}</div>
       </aside>
 
-      {/* Mobile Drawer */}
       {mobileOpen && (
         <div
           className="fixed inset-0 z-50 flex lg:hidden"
@@ -148,9 +145,7 @@ export function AppShell({
         </div>
       )}
 
-      {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Sticky White Topbar */}
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between bg-[var(--iufip-white)] px-4 lg:px-8">
           <div className="flex items-center gap-3">
             <button
@@ -186,7 +181,6 @@ export function AppShell({
           </div>
 
           <div className="flex items-center gap-3">
-            {/* EN / FR Switcher */}
             <div className="flex items-center rounded-full bg-[var(--iufip-input-bg)] p-0.5 text-xs font-medium">
               <button
                 type="button"
@@ -231,7 +225,6 @@ export function AppShell({
         <main className="flex-1 p-4 md:p-6 lg:p-8">{children}</main>
       </div>
 
-      {/* Logout Confirmation Dialog */}
       <Dialog
         open={logoutOpen}
         onClose={() => setLogoutOpen(false)}
