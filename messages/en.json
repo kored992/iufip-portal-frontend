@@ -207,5 +207,31 @@
     "empty": "No faculties",
     "emptyDescription": "Create a faculty to start building the academic structure.",
     "loadError": "Failed to load academic structure."
+  },
+  "teachers": {
+    "title": "Teachers",
+    "description": "Manage teaching staff and their assignments.",
+    "add": "Add Teacher",
+    "addTitle": "Add New Teacher",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "department": "Department",
+    "cancel": "Cancel",
+    "save": "Save",
+    "searchPlaceholder": "Search by name or email...",
+    "colName": "Name",
+    "colEmail": "Email",
+    "colPhone": "Phone",
+    "colStatus": "Status",
+    "empty": "No teachers found",
+    "emptyDescription": "Add a teacher to get started.",
+    "loadError": "Failed to load teachers."
+  },
+  "teacherStatus": {
+    "ACTIVE": "Active",
+    "ON_LEAVE": "On Leave",
+    "TERMINATED": "Terminated"
   }
 }

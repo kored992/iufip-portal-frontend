@@ -213,5 +213,31 @@
     "empty": "Aucune faculté",
     "emptyDescription": "Créez une faculté pour commencer à construire la structure académique.",
     "loadError": "Échec du chargement de la structure académique."
+  },
+  "teachers": {
+    "title": "Enseignants",
+    "description": "Gérez le personnel enseignant et leurs affectations.",
+    "add": "Ajouter un enseignant",
+    "addTitle": "Ajouter un nouvel enseignant",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "email": "Adresse e-mail",
+    "phone": "Numéro de téléphone",
+    "department": "Département",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "searchPlaceholder": "Rechercher par nom ou e-mail...",
+    "colName": "Nom",
+    "colEmail": "E-mail",
+    "colPhone": "Téléphone",
+    "colStatus": "Statut",
+    "empty": "Aucun enseignant trouvé",
+    "emptyDescription": "Ajoutez un enseignant pour commencer.",
+    "loadError": "Échec du chargement des enseignants."
+  },
+  "teacherStatus": {
+    "ACTIVE": "Actif",
+    "ON_LEAVE": "En congé",
+    "TERMINATED": "Résilié"
   }
 }
