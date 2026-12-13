@@ -171,5 +171,31 @@
     "LOGIN_SUCCESS": "Connexion réussie",
     "LOGIN_FAILED": "Échec de connexion",
     "PASSWORD_RESET": "Réinitialisation du mot de passe"
+  },
+  "academicYears": {
+    "title": "Années académiques",
+    "description": "Gérez le calendrier académique et définissez l'année active.",
+    "create": "Nouvelle année académique",
+    "createTitle": "Créer une année académique",
+    "name": "Nom",
+    "startDate": "Date de début",
+    "endDate": "Date de fin",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "colName": "Nom",
+    "colStart": "Date de début",
+    "colEnd": "Date de fin",
+    "colStatus": "Statut",
+    "colActions": "Actions",
+    "active": "Active",
+    "setActive": "Définir comme active",
+    "empty": "Aucune année académique",
+    "emptyDescription": "Créez une année académique pour commencer.",
+    "loadError": "Échec du chargement des années académiques.",
+    "status": {
+      "UPCOMING": "À venir",
+      "ACTIVE": "Active",
+      "COMPLETED": "Terminée"
+    }
   }
 }

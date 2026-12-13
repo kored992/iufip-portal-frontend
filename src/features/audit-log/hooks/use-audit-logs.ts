@@ -19,7 +19,6 @@ export function useAuditLogs() {
   const [isLoading, setIsLoading] = React.useState(true);
   const [hasError, setHasError] = React.useState(false);
 
-  // Update URL params helper
   const updateParams = React.useCallback(
     (newParams: Record<string, string>) => {
       const params = new URLSearchParams(searchParams.toString());
@@ -33,30 +32,29 @@ export function useAuditLogs() {
   );
 
   const fetchLogs = React.useCallback(async () => {
-    let active = true;
-    
-    // Defer setState to satisfy React 19 linter
-    Promise.resolve().then(() => {
-      if (active) {
-        setIsLoading(true);
-        setHasError(false);
-      }
-    });
-
     try {
       const res = await auditLogService.list({ page, limit, search, action });
-      if (active) setData(res);
+      setData(res);
+      setHasError(false);
     } catch {
-      if (active) setHasError(true);
+      setHasError(true);
     } finally {
-      if (active) setIsLoading(false);
+      setIsLoading(false);
     }
-
-    return () => { active = false; };
   }, [page, limit, search, action]);
 
   React.useEffect(() => {
-    fetchLogs();
+    // Wrap in Promise.resolve to satisfy React 19 linter
+    let active = true;
+    Promise.resolve().then(() => {
+      if (active) fetchLogs();
+    });
+    return () => { active = false; };
+  }, [fetchLogs]);
+
+  const refetch = React.useCallback(async () => {
+    setIsLoading(true);
+    await fetchLogs();
   }, [fetchLogs]);
 
   return {
@@ -68,6 +66,6 @@ export function useAuditLogs() {
     search,
     action,
     updateParams,
-    refetch: fetchLogs,
+    refetch,
   };
 }

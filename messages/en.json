@@ -165,5 +165,31 @@
     "LOGIN_SUCCESS": "Login Success",
     "LOGIN_FAILED": "Login Failed",
     "PASSWORD_RESET": "Password Reset"
+  },
+  "academicYears": {
+    "title": "Academic Years",
+    "description": "Manage the academic calendar and set the active year.",
+    "create": "New Academic Year",
+    "createTitle": "Create Academic Year",
+    "name": "Name",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "cancel": "Cancel",
+    "save": "Save",
+    "colName": "Name",
+    "colStart": "Start Date",
+    "colEnd": "End Date",
+    "colStatus": "Status",
+    "colActions": "Actions",
+    "active": "Active",
+    "setActive": "Set Active",
+    "empty": "No academic years",
+    "emptyDescription": "Create an academic year to get started.",
+    "loadError": "Failed to load academic years.",
+    "status": {
+      "UPCOMING": "Upcoming",
+      "ACTIVE": "Active",
+      "COMPLETED": "Completed"
+    }
   }
 }
