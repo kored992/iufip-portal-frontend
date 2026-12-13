@@ -197,5 +197,21 @@
       "ACTIVE": "Active",
       "COMPLETED": "Terminée"
     }
+  },
+  "academicStructure": {
+    "title": "Structure académique",
+    "description": "Gérez les facultés et leurs départements.",
+    "addFaculty": "Ajouter une faculté",
+    "addDepartment": "Ajouter un département",
+    "faculty": "Faculté",
+    "name": "Nom",
+    "code": "Code",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "departments": "Départements",
+    "noDepartments": "Aucun département ajouté pour le moment.",
+    "empty": "Aucune faculté",
+    "emptyDescription": "Créez une faculté pour commencer à construire la structure académique.",
+    "loadError": "Échec du chargement de la structure académique."
   }
 }

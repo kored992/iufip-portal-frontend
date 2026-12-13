@@ -191,5 +191,21 @@
       "ACTIVE": "Active",
       "COMPLETED": "Completed"
     }
+  },
+  "academicStructure": {
+    "title": "Academic Structure",
+    "description": "Manage faculties and their departments.",
+    "addFaculty": "Add Faculty",
+    "addDepartment": "Add Department",
+    "faculty": "Faculty",
+    "name": "Name",
+    "code": "Code",
+    "cancel": "Cancel",
+    "save": "Save",
+    "departments": "Departments",
+    "noDepartments": "No departments added yet.",
+    "empty": "No faculties",
+    "emptyDescription": "Create a faculty to start building the academic structure.",
+    "loadError": "Failed to load academic structure."
   }
 }
