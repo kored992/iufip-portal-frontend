@@ -141,5 +141,29 @@
     "loadError": "Could not load users.",
     "emptyUsers": "No users match your filters",
     "emptyUsersDescription": "Try adjusting your search or filters, or invite a new user."
+  },
+  "auditLog": {
+    "title": "Audit Log",
+    "description": "View a history of all actions taken within the system.",
+    "searchPlaceholder": "Search by name or email...",
+    "actionLabel": "Action",
+    "allActions": "All actions",
+    "colTimestamp": "Timestamp",
+    "colAction": "Action",
+    "colActor": "Actor",
+    "colTarget": "Target",
+    "colIp": "IP Address",
+    "emptyLogs": "No logs found",
+    "emptyLogsDescription": "There are no audit logs matching your filters.",
+    "loadError": "Failed to load audit logs."
+  },
+  "auditActions": {
+    "USER_INVITED": "User Invited",
+    "USER_ROLE_CHANGED": "Role Changed",
+    "USER_DEACTIVATED": "User Deactivated",
+    "USER_REACTIVATED": "User Reactivated",
+    "LOGIN_SUCCESS": "Login Success",
+    "LOGIN_FAILED": "Login Failed",
+    "PASSWORD_RESET": "Password Reset"
   }
 }

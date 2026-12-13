@@ -147,5 +147,29 @@
     "loadError": "Impossible de charger les utilisateurs.",
     "emptyUsers": "Aucun utilisateur ne correspond à vos filtres",
     "emptyUsersDescription": "Ajustez votre recherche ou vos filtres, ou invitez un nouvel utilisateur."
+  },
+  "auditLog": {
+    "title": "Journal d'audit",
+    "description": "Consultez l'historique de toutes les actions effectuées dans le système.",
+    "searchPlaceholder": "Rechercher par nom ou e-mail...",
+    "actionLabel": "Action",
+    "allActions": "Toutes les actions",
+    "colTimestamp": "Horodatage",
+    "colAction": "Action",
+    "colActor": "Acteur",
+    "colTarget": "Cible",
+    "colIp": "Adresse IP",
+    "emptyLogs": "Aucun journal trouvé",
+    "emptyLogsDescription": "Aucun journal d'audit ne correspond à vos filtres.",
+    "loadError": "Échec du chargement du journal d'audit."
+  },
+  "auditActions": {
+    "USER_INVITED": "Utilisateur invité",
+    "USER_ROLE_CHANGED": "Rôle modifié",
+    "USER_DEACTIVATED": "Utilisateur désactivé",
+    "USER_REACTIVATED": "Utilisateur réactivé",
+    "LOGIN_SUCCESS": "Connexion réussie",
+    "LOGIN_FAILED": "Échec de connexion",
+    "PASSWORD_RESET": "Réinitialisation du mot de passe"
   }
 }
