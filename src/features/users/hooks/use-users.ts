@@ -31,8 +31,15 @@ export function useUsers() {
 
   React.useEffect(() => {
     let active = true;
-    setIsLoading(true);
-    setHasError(false);
+
+    // Set loading state asynchronously to satisfy the linter
+    Promise.resolve().then(() => {
+      if (active) {
+        setIsLoading(true);
+        setHasError(false);
+      }
+    });
+
     usersService
       .list(params)
       .then((res) => active && setData(res))

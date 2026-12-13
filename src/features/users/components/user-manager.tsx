@@ -66,12 +66,16 @@ export function UsersManager() {
 
   // 300ms debounce on search, reset to page 1 (design system spec)
   React.useEffect(() => {
-    setSearchInput(search);
-  }, [search]);
-  React.useEffect(() => {
+    // If the user just cleared the search, update immediately
+    if (searchInput === "") {
+      if (search !== "") updateParams({ search: "", page: "1" });
+      return;
+    }
+    // Otherwise, debounce
     const id = setTimeout(() => {
-      if (searchInput !== search)
+      if (searchInput !== search) {
         updateParams({ search: searchInput, page: "1" });
+      }
     }, 300);
     return () => clearTimeout(id);
   }, [searchInput, search, updateParams]);
