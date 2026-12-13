@@ -266,5 +266,25 @@
     "empty": "Aucun cours trouvé",
     "emptyDescription": "Ajoutez un cours pour construire le programme.",
     "loadError": "Échec du chargement du programme."
+  },
+  "assignments": {
+    "title": "Affectations d'enseignement",
+    "description": "Affectez les enseignants aux cours pour des années académiques spécifiques.",
+    "add": "Nouvelle affectation",
+    "addTitle": "Affecter un enseignant à un cours",
+    "teacher": "Enseignant",
+    "course": "Cours",
+    "academicYear": "Année académique",
+    "cancel": "Annuler",
+    "save": "Affecter",
+    "confirmRemove": "Voulez-vous vraiment supprimer cette affectation ?",
+    "remove": "Supprimer",
+    "colTeacher": "Enseignant",
+    "colCourse": "Cours",
+    "colYear": "Année académique",
+    "colActions": "Actions",
+    "empty": "Aucune affectation trouvée",
+    "emptyDescription": "Affectez un enseignant à un cours pour commencer.",
+    "loadError": "Échec du chargement des affectations."
   }
 }

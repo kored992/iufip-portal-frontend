@@ -266,5 +266,25 @@
     "empty": "No courses found",
     "emptyDescription": "Add a course to build the curriculum.",
     "loadError": "Failed to load curriculum."
+  },
+  "assignments": {
+    "title": "Teaching Assignments",
+    "description": "Assign teachers to courses for specific academic years.",
+    "add": "New Assignment",
+    "addTitle": "Assign Teacher to Course",
+    "teacher": "Teacher",
+    "course": "Course",
+    "academicYear": "Academic Year",
+    "cancel": "Cancel",
+    "save": "Assign",
+    "confirmRemove": "Are you sure you want to remove this assignment?",
+    "remove": "Remove",
+    "colTeacher": "Teacher",
+    "colCourse": "Course",
+    "colYear": "Academic Year",
+    "colActions": "Actions",
+    "empty": "No assignments found",
+    "emptyDescription": "Assign a teacher to a course to get started.",
+    "loadError": "Failed to load assignments."
   }
 }
