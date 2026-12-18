@@ -90,6 +90,36 @@
     "passwordMismatch": "Les mots de passe ne correspondent pas.",
     "passwordMinLength": "Le mot de passe doit contenir au moins 8 caractères."
   },
+  "apply": {
+    "title": "Postuler à l'IUFIP",
+    "subtitle": "Créez un compte candidat pour commencer votre candidature. Confirmez votre adresse e-mail avant de continuer.",
+    "createAccount": "Créer un compte candidat",
+    "haveAccount": "Vous avez déjà un compte ?",
+    "signIn": "Se connecter",
+    "signUpTitle": "Créer votre compte candidat",
+    "signUpSubtitle": "Utilisez une adresse e-mail accessible. L'étape suivante demande votre code de confirmation.",
+    "emailLabel": "Adresse e-mail",
+    "emailPlaceholder": "nom@exemple.com",
+    "invalidEmail": "Saisissez une adresse e-mail valide.",
+    "verifyTitle": "Confirmer votre e-mail",
+    "verifySubtitle": "Saisissez le code de confirmation pour {email}.",
+    "verifySubtitleNoEmail": "Saisissez le code de confirmation reçu par e-mail.",
+    "codeLabel": "Code de confirmation",
+    "codeRequired": "Saisissez le code de confirmation.",
+    "verifyButton": "Confirmer l'e-mail",
+    "confirmedTitle": "Confirmation reçue",
+    "confirmedDescription": "Connectez-vous pour poursuivre votre candidature.",
+    "goToSignIn": "Continuer vers la connexion"
+  },
+  "fileUpload": {
+    "clickToUpload": "Cliquez pour téléverser",
+    "orDragAndDrop": "ou glissez-déposez",
+    "anyFile": "Tout fichier",
+    "maxSize": "Maximum {size} Mo",
+    "removeFile": "Retirer le fichier",
+    "replaceFile": "Remplacer le fichier",
+    "sizeError": "Le fichier dépasse la limite de {size} Mo."
+  },
   "roles": {
     "APPLICANT": "Candidat",
     "STUDENT": "Étudiant",
@@ -310,5 +340,28 @@
     "empty": "Aucune pièce trouvée",
     "emptyDescription": "Ajoutez une pièce pour configurer le processus de candidature.",
     "loadError": "Échec du chargement des pièces requises."
+  },
+  "apply": {
+    "title": "Postuler à l'IUFIP International",
+    "subtitle": "Créez votre compte candidat pour démarrer votre candidature en ligne.",
+    "fullNameLabel": "Nom complet",
+    "fullNamePlaceholder": "Amina Diallo",
+    "emailLabel": "Adresse e-mail personnelle",
+    "emailPlaceholder": "amina.diallo@example.com",
+    "phoneLabel": "Numéro de téléphone",
+    "phonePlaceholder": "+225 07 00 00 00 00",
+    "passwordLabel": "Mot de passe",
+    "confirmPasswordLabel": "Confirmer le mot de passe",
+    "feeNotice": "Remarque : des frais de traitement de dossier non remboursables s'appliquent lors de la soumission.",
+    "submitButton": "Créer un compte candidat",
+    "alreadyHaveAccount": "Vous avez déjà un compte ? Se connecter",
+    "confirmTitle": "Confirmez votre e-mail",
+    "confirmSubtitle": "Saisissez le code de vérification à 6 chiffres envoyé à votre adresse e-mail.",
+    "codeLabel": "Code de vérification",
+    "codePlaceholder": "123456",
+    "verifyButton": "Vérifier et continuer",
+    "resendCode": "Renvoyer le code",
+    "codeResent": "Un nouveau code de vérification a été envoyé.",
+    "invalidCode": "Veuillez saisir un code valide à 6 chiffres."
   }
 }
