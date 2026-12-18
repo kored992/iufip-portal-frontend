@@ -363,5 +363,26 @@
     "resendCode": "Renvoyer le code",
     "codeResent": "Un nouveau code de vérification a été envoyé.",
     "invalidCode": "Veuillez saisir un code valide à 6 chiffres."
+  },
+  "applicantDashboard": {
+    "title": "Ma candidature",
+    "reference": "Référence",
+    "program": "Programme",
+    "status": "Statut actuel",
+    "timelineTitle": "Suivi de la candidature",
+    "messagesTitle": "Messages et demandes",
+    "interviewTitle": "Détails de l'entretien / test",
+    "interviewDate": "Date et heure",
+    "interviewLocation": "Lieu / lien",
+    "noMessages": "Aucun message du service des admissions pour le moment.",
+    "reuploadAction": "Téléverser le document demandé",
+    "statuses": {
+      "draft": "Brouillon",
+      "received": "Reçue",
+      "underReview": "En cours d'examen",
+      "awaitingInfo": "En attente d'informations",
+      "interview": "Entretien ou test",
+      "admitted": "Admis"
+    }
   }
 }
