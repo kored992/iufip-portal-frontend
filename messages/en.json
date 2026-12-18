@@ -363,5 +363,26 @@
     "resendCode": "Resend code",
     "codeResent": "A new verification code has been sent.",
     "invalidCode": "Please enter a valid 6-digit code."
+  },
+  "applicantDashboard": {
+    "title": "My Application",
+    "reference": "Reference",
+    "program": "Program",
+    "status": "Current status",
+    "timelineTitle": "Application status timeline",
+    "messagesTitle": "Messages & requests",
+    "interviewTitle": "Interview / test details",
+    "interviewDate": "Date & time",
+    "interviewLocation": "Location / link",
+    "noMessages": "No messages from Admissions yet.",
+    "reuploadAction": "Upload requested document",
+    "statuses": {
+      "draft": "Draft",
+      "received": "Received",
+      "underReview": "Under review",
+      "awaitingInfo": "Awaiting information",
+      "interview": "Interview or test",
+      "admitted": "Admitted"
+    }
   }
 }
