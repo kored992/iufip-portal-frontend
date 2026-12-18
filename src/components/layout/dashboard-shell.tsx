@@ -7,37 +7,80 @@ import { WORKSPACE_USER_NAMES } from "@/config/workspaces";
 import type { UserRole } from "@/lib/auth/roles";
 import { AppShell } from "./app-shell";
 
-function resolveContext(pathname: string) {
-  if (pathname.includes("/teacher")) {
-    return { role: "TEACHER" as UserRole, section: pathname.split("/")[3] };
+interface WorkspaceContext {
+  role: UserRole;
+  area: "teacher" | "student" | "admissions" | "applicant" | "admin" | "dashboard";
+  section?: string;
+  subsection?: string;
+}
+
+function resolveContext(pathname: string): WorkspaceContext {
+  const segments = pathname.split("/");
+  const areaSegment = segments[2];
+  const section = segments[3];
+
+  if (areaSegment === "teacher") {
+    return { role: "TEACHER", area: "teacher", section };
   }
-  return { role: "TECH_ADMIN" as UserRole, section: undefined };
+  if (areaSegment === "student") {
+    return { role: "STUDENT", area: "student", section };
+  }
+  if (areaSegment === "admissions") {
+    return { role: "ADMISSIONS", area: "admissions", section };
+  }
+  if (areaSegment === "applicant") {
+    return { role: "APPLICANT", area: "applicant", section };
+  }
+  if (areaSegment === "dashboard" && section === "admin") {
+    return {
+      role: "TECH_ADMIN",
+      area: "admin",
+      section,
+      subsection: segments[4],
+    };
+  }
+  return { role: "TECH_ADMIN", area: "dashboard", section: undefined };
 }
 
 export function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const tNav = useTranslations("nav");
-  const { role, section } = React.useMemo(
-    () => resolveContext(pathname),
-    [pathname]
-  );
+  const context = React.useMemo(() => resolveContext(pathname), [pathname]);
 
-  const breadcrumbs =
-    role === "TEACHER"
-      ? [
-          { label: tNav("teacherDashboard"), href: "/teacher" },
-          ...(section === "subjects"
-            ? [{ label: tNav("mySubjects") }]
-            : section === "classes"
-              ? [{ label: tNav("classLists") }]
-              : []),
-        ]
-      : [{ label: tNav("dashboard"), href: "/dashboard" }];
+  const breadcrumbs = React.useMemo(() => {
+    if (context.role === "TEACHER") {
+      return [
+        { label: tNav("teacherDashboard"), href: "/teacher" },
+        ...(context.section === "subjects"
+          ? [{ label: tNav("mySubjects") }]
+          : context.section === "classes"
+            ? [{ label: tNav("classLists") }]
+            : []),
+      ];
+    }
+
+    if (context.role === "STUDENT" && context.section === "re-registration") {
+      return [{ label: tNav("myReRegistration") }];
+    }
+
+    if (context.role === "ADMISSIONS" && context.section === "re-registration") {
+      return [{ label: tNav("reRegistration") }];
+    }
+
+    if (context.area === "admin" && context.subsection === "re-registration") {
+      return [
+        { label: tNav("dashboard"), href: "/dashboard" },
+        { label: tNav("reRegistrationWindows") },
+      ];
+    }
+
+    return [{ label: tNav("dashboard"), href: "/dashboard" }];
+  }, [context, tNav]);
 
   return (
     <AppShell
-      userRole={role}
-      userName={WORKSPACE_USER_NAMES[role] ?? "Admin User"}
+      userRole={context.role}
+      userName={WORKSPACE_USER_NAMES[context.role] ?? "Admin User"}
       breadcrumbs={breadcrumbs}
     >
       {children}
