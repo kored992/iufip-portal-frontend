@@ -33,6 +33,7 @@
   },
   "nav": {
     "dashboard": "Vue d'ensemble",
+    "teacherDashboard": "Mon espace",
     "applications": "Candidatures",
     "interviews": "Entretiens",
     "registrationValidation": "Validation des inscriptions",
@@ -384,5 +385,39 @@
       "interview": "Entretien ou test",
       "admitted": "Admis"
     }
+  },
+  "teacherWorkspace": {
+    "dashboardTitle": "Mon espace",
+    "dashboardSubtitle": "Vos affectations et listes de classe pour l'année académique en cours.",
+    "mySubjectsTitle": "Mes matières",
+    "mySubjectsDescription": "Matières qui vous sont actuellement affectées, avec leur structure académique.",
+    "classListsTitle": "Listes de classe",
+    "classListsDescription": "Consultez les étudiants inscrits à chacune de vos affectations.",
+    "open": "Ouvrir",
+    "currentAssignments": "Affectations en cours",
+    "assignmentCount": "{count, plural, =0 {Aucune affectation} one {# affectation} other {# affectations}}",
+    "subjectCode": "Code de la matière",
+    "subjectName": "Matière",
+    "ue": "UE",
+    "program": "Programme / niveau",
+    "academicYear": "Année académique",
+    "semester": "Semestre",
+    "cohort": "Promotion / groupe",
+    "group": "Groupe",
+    "students": "Liste de classe",
+    "viewClassList": "Voir la liste",
+    "assignmentsEmpty": "Aucune affectation",
+    "assignmentsEmptyDescription": "Vous n'avez aucune affectation pour l'année académique sélectionnée.",
+    "assignmentsLoadError": "Impossible de charger vos affectations.",
+    "selectAssignment": "Affectation",
+    "selectAssignmentPlaceholder": "Sélectionner une affectation",
+    "classStudentsTitle": "Étudiants inscrits",
+    "studentCount": "{count, plural, =0 {Aucun étudiant} one {# étudiant} other {# étudiants}}",
+    "studentId": "Identifiant étudiant",
+    "studentName": "Nom",
+    "email": "E-mail",
+    "studentsEmpty": "Aucun étudiant dans cette classe",
+    "studentsEmptyDescription": "La liste des étudiants inscrits est actuellement vide pour cette affectation.",
+    "studentsLoadError": "Impossible de charger la liste de classe."
   }
 }
