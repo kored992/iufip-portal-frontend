@@ -33,6 +33,7 @@
   },
   "nav": {
     "dashboard": "Overview",
+    "teacherDashboard": "My workspace",
     "applications": "Applications",
     "interviews": "Interviews",
     "registrationValidation": "Registration validation",
@@ -384,5 +385,39 @@
       "interview": "Interview or test",
       "admitted": "Admitted"
     }
+  },
+  "teacherWorkspace": {
+    "dashboardTitle": "My workspace",
+    "dashboardSubtitle": "Your teaching assignments and class lists for the current academic year.",
+    "mySubjectsTitle": "My subjects",
+    "mySubjectsDescription": "Subjects currently assigned to you, with their academic structure.",
+    "classListsTitle": "Class lists",
+    "classListsDescription": "View the enrolled students for each of your teaching assignments.",
+    "open": "Open",
+    "currentAssignments": "Current teaching assignments",
+    "assignmentCount": "{count, plural, =0 {No assignments} one {# assignment} other {# assignments}}",
+    "subjectCode": "Subject code",
+    "subjectName": "Subject",
+    "ue": "UE",
+    "program": "Program / level",
+    "academicYear": "Academic year",
+    "semester": "Semester",
+    "cohort": "Cohort / group",
+    "group": "Group",
+    "students": "Class list",
+    "viewClassList": "View class list",
+    "assignmentsEmpty": "No teaching assignments",
+    "assignmentsEmptyDescription": "You have no teaching assignments for the selected academic year.",
+    "assignmentsLoadError": "We could not load your teaching assignments.",
+    "selectAssignment": "Teaching assignment",
+    "selectAssignmentPlaceholder": "Select an assignment",
+    "classStudentsTitle": "Enrolled students",
+    "studentCount": "{count, plural, =0 {No students} one {# student} other {# students}}",
+    "studentId": "Student ID",
+    "studentName": "Name",
+    "email": "Email",
+    "studentsEmpty": "No students in this class",
+    "studentsEmptyDescription": "The enrolled student list is currently empty for this assignment.",
+    "studentsLoadError": "We could not load the class list."
   }
 }

@@ -25,7 +25,10 @@ export interface NavItem {
 const iconProps = { size: 20, variant: "stroke-rounded" as const };
 
 export const ROLE_NAV_ITEMS: NavItem[] = [
-  { key: "dashboard", href: "/dashboard", icon: <HugeiconsIcon icon={DashboardSquare01Icon} {...iconProps} />, roles: ["TECH_ADMIN", "MANAGEMENT", "ACADEMIC_AFFAIRS", "ADMISSIONS", "APPLICANT", "STUDENT", "TEACHER", "ACCOUNTING"] },
+  { key: "teacherDashboard", href: "/teacher", icon: <HugeiconsIcon icon={DashboardSquare01Icon} {...iconProps} />, roles: ["TEACHER"] },
+  { key: "dashboard", href: "/dashboard", icon: <HugeiconsIcon icon={DashboardSquare01Icon} {...iconProps} />, roles: ["TECH_ADMIN", "MANAGEMENT", "ACADEMIC_AFFAIRS", "ADMISSIONS", "APPLICANT", "STUDENT", "ACCOUNTING"] },
+  { key: "mySubjects", href: "/teacher/subjects", icon: <HugeiconsIcon icon={BookOpen01Icon} {...iconProps} />, roles: ["TEACHER"] },
+  { key: "classLists", href: "/teacher/classes", icon: <HugeiconsIcon icon={UserCheck01Icon} {...iconProps} />, roles: ["TEACHER"] },
   { key: "users", href: "/dashboard/admin/users", icon: <HugeiconsIcon icon={UserGroupIcon} {...iconProps} />, roles: ["TECH_ADMIN", "MANAGEMENT"] },
   { key: "auditLog", href: "/dashboard/admin/audit-logs", icon: <HugeiconsIcon icon={Shield01Icon} {...iconProps} />, roles: ["TECH_ADMIN"] },
   { key: "academicYears", href: "/dashboard/admin/academic-years", icon: <HugeiconsIcon icon={Calendar03Icon} {...iconProps} />, roles: ["TECH_ADMIN", "MANAGEMENT", "ACADEMIC_AFFAIRS"] },
