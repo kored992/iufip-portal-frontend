@@ -7,7 +7,8 @@ import {
   Building04Icon, 
   TeacherIcon,
   BookOpen01Icon,
-  UserCheck01Icon
+  UserCheck01Icon,
+  File01Icon,
 } from "@hugeicons/core-free-icons";
 import type { ReactNode } from "react";
 
@@ -31,5 +32,6 @@ export const ROLE_NAV_ITEMS: NavItem[] = [
   { key: "academicStructure", href: "/dashboard/admin/academic-structure", icon: <HugeiconsIcon icon={Building04Icon} {...iconProps} />, roles: ["TECH_ADMIN", "MANAGEMENT", "ACADEMIC_AFFAIRS"] },
   { key: "teachers", href: "/dashboard/admin/teachers", icon: <HugeiconsIcon icon={TeacherIcon} {...iconProps} />, roles: ["TECH_ADMIN", "MANAGEMENT", "ACADEMIC_AFFAIRS"] },
   { key: "curriculum", href: "/dashboard/admin/curriculum", icon: <HugeiconsIcon icon={BookOpen01Icon} {...iconProps} />, roles: ["TECH_ADMIN", "MANAGEMENT", "ACADEMIC_AFFAIRS"] },
-  { key: "assignments", href: "/dashboard/admin/assignments", icon: <HugeiconsIcon icon={UserCheck01Icon} {...iconProps} />, roles: ["TECH_ADMIN", "MANAGEMENT", "ACADEMIC_AFFAIRS"] }
+  { key: "assignments", href: "/dashboard/admin/assignments", icon: <HugeiconsIcon icon={UserCheck01Icon} {...iconProps} />, roles: ["TECH_ADMIN", "MANAGEMENT", "ACADEMIC_AFFAIRS"] },
+  { key: "requirements", href: "/dashboard/admin/requirements", icon: <HugeiconsIcon icon={File01Icon} {...iconProps} />, roles: ["TECH_ADMIN", "MANAGEMENT", "ACADEMIC_AFFAIRS"] },
 ];

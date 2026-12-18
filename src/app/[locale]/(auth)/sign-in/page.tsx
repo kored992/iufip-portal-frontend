@@ -96,6 +96,15 @@ export default function SignInPage() {
             {isSubmitting ? t("signingIn") : t("signInButton")}
           </Button>
         </form>
+
+        <div className="text-center">
+          <Link
+            href={`/${locale}/apply`}
+            className="text-sm font-medium text-[var(--iufip-blue)] hover:underline"
+          >
+            {t("applyLink")}
+          </Link>
+        </div>
       </div>
     </AuthLayout>
   );

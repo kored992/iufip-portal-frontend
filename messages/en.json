@@ -90,6 +90,36 @@
     "passwordMismatch": "Passwords do not match.",
     "passwordMinLength": "Password must be at least 8 characters."
   },
+  "apply": {
+    "title": "Apply to IUFIP",
+    "subtitle": "Create an applicant account to start your application. Confirm your email before you continue.",
+    "createAccount": "Create an applicant account",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "signUpTitle": "Create your applicant account",
+    "signUpSubtitle": "Use an email address you can access. The next step asks for your confirmation code.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "name@example.com",
+    "invalidEmail": "Enter a valid email address.",
+    "verifyTitle": "Confirm your email",
+    "verifySubtitle": "Enter the confirmation code for {email}.",
+    "verifySubtitleNoEmail": "Enter the confirmation code from your email.",
+    "codeLabel": "Confirmation code",
+    "codeRequired": "Enter the confirmation code.",
+    "verifyButton": "Confirm email",
+    "confirmedTitle": "Email confirmation received",
+    "confirmedDescription": "Sign in to continue your application.",
+    "goToSignIn": "Continue to sign in"
+  },
+  "fileUpload": {
+    "clickToUpload": "Click to upload",
+    "orDragAndDrop": "or drag and drop",
+    "anyFile": "Any file",
+    "maxSize": "Maximum {size} MB",
+    "removeFile": "Remove file",
+    "replaceFile": "Replace file",
+    "sizeError": "File exceeds the {size} MB size limit."
+  },
   "roles": {
     "APPLICANT": "Applicant",
     "STUDENT": "Student",
@@ -310,5 +340,28 @@
     "empty": "No requirements found",
     "emptyDescription": "Add a requirement to configure the application process.",
     "loadError": "Failed to load requirements."
+  },
+  "apply": {
+    "title": "Apply to IUFIP International",
+    "subtitle": "Create your applicant account to start your online application.",
+    "fullNameLabel": "Full name",
+    "fullNamePlaceholder": "Amina Diallo",
+    "emailLabel": "Personal email address",
+    "emailPlaceholder": "amina.diallo@example.com",
+    "phoneLabel": "Phone number",
+    "phonePlaceholder": "+225 07 00 00 00 00",
+    "passwordLabel": "Password",
+    "confirmPasswordLabel": "Confirm password",
+    "feeNotice": "Note: An application processing fee applies upon submission and is non-refundable.",
+    "submitButton": "Create applicant account",
+    "alreadyHaveAccount": "Already have an account? Sign in",
+    "confirmTitle": "Confirm your email",
+    "confirmSubtitle": "Enter the 6-digit verification code sent to your email address.",
+    "codeLabel": "Verification code",
+    "codePlaceholder": "123456",
+    "verifyButton": "Verify & continue",
+    "resendCode": "Resend code",
+    "codeResent": "A new verification code has been sent.",
+    "invalidCode": "Please enter a valid 6-digit code."
   }
 }
