@@ -9,7 +9,15 @@ import { AppShell } from "./app-shell";
 
 interface WorkspaceContext {
   role: UserRole;
-  area: "teacher" | "student" | "admissions" | "applicant" | "admin" | "dashboard";
+  area:
+    | "teacher"
+    | "student"
+    | "admissions"
+    | "applicant"
+    | "admin"
+    | "dashboard"
+    | "announcements"
+    | "notifications";
   section?: string;
   subsection?: string;
 }
@@ -32,6 +40,12 @@ function resolveContext(pathname: string): WorkspaceContext {
   }
   if (areaSegment === "applicant") {
     return { role: "APPLICANT", area: "applicant", section };
+  }
+  if (areaSegment === "announcements") {
+    return { role: "ADMISSIONS", area: "announcements" };
+  }
+  if (areaSegment === "notifications") {
+    return { role: "ADMISSIONS", area: "notifications" };
   }
   if (areaSegment === "dashboard" && section === "admin") {
     return {
@@ -75,6 +89,14 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
     if (context.role === "ADMISSIONS" && context.section === "transfer") {
       return [{ label: tNav("transfers") }];
+    }
+
+    if (context.area === "announcements") {
+      return [{ label: tNav("announcements") }];
+    }
+
+    if (context.area === "notifications") {
+      return [{ label: tNav("notifications") }];
     }
 
     if (context.area === "admin" && context.subsection === "re-registration") {
