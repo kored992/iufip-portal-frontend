@@ -500,5 +500,9 @@
     "decisionSavedRejected": "Re-registration request rejected.",
     "alreadyDecided": "This request has already been decided.",
     "decisionError": "We could not save the decision."
+  },
+  "applyForm": {
+    "saveDraft": "Save draft",
+    "draftSaved": "Program choices saved for this session. Personal details are not stored in your browser."
   }
 }

@@ -14,6 +14,8 @@ interface WorkspaceContext {
   subsection?: string;
 }
 
+// Presentational role context for the shell only. Never treat path-derived roles
+// as authorization; the backend and a server-side session guard must enforce access.
 function resolveContext(pathname: string): WorkspaceContext {
   const segments = pathname.split("/");
   const areaSegment = segments[2];

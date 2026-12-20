@@ -500,5 +500,9 @@
     "decisionSavedRejected": "Demande de réinscription refusée.",
     "alreadyDecided": "Cette demande a déjà été traitée.",
     "decisionError": "Impossible d'enregistrer la décision."
+  },
+  "applyForm": {
+    "saveDraft": "Enregistrer le brouillon",
+    "draftSaved": "Les choix de programme sont enregistrés pour cette session. Les données personnelles ne sont pas stockées dans votre navigateur."
   }
 }
