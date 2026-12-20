@@ -1,3 +1,4 @@
+import { USE_API_MOCKS } from "@/config/api";
 import type { UserRole } from "@/lib/auth/roles";
 
 export interface MockAuthUser {
@@ -41,10 +42,15 @@ export const MOCK_USERS: MockAuthUser[] = [
 ];
 
 export function mockSignIn(identifier: string): MockAuthUser | null {
+  // Never allow mock authentication outside explicitly enabled development mocks.
+  if (!USE_API_MOCKS) return null;
+
   const normalized = identifier.trim().toLowerCase();
+  if (!normalized) return null;
+
   return (
     MOCK_USERS.find(
       (u) => u.email.toLowerCase() === normalized || u.id.toLowerCase() === normalized
-    ) ?? MOCK_USERS[0]
+    ) ?? null
   );
 }

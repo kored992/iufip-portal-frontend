@@ -2,13 +2,14 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 
-const DRAFT_KEY = "iufip-application-draft";
+const PREFERENCES_KEY = "iufip-application-preferences";
+const LEGACY_DRAFT_KEY = "iufip-application-draft";
 
 interface ApplicationDraft {
   program: string;
@@ -58,19 +59,75 @@ const STEPS = [
   "Review",
 ] as const;
 
+const initialPreferences = {
+  program: initialDraft.program,
+  level: initialDraft.level,
+  trainingMode: initialDraft.trainingMode,
+  academicYear: initialDraft.academicYear,
+};
+
+type ApplicationPreferences = typeof initialPreferences;
+
+function readSavedPreferences(): ApplicationPreferences {
+  if (typeof window === "undefined") return initialPreferences;
+  try {
+    // Clear any legacy draft that may contain sensitive applicant details.
+    window.localStorage.removeItem(LEGACY_DRAFT_KEY);
+    const raw = window.sessionStorage.getItem(PREFERENCES_KEY);
+    if (!raw) return initialPreferences;
+    const parsed = JSON.parse(raw) as Partial<ApplicationPreferences>;
+    return {
+      program:
+        typeof parsed.program === "string" ? parsed.program : initialPreferences.program,
+      level: typeof parsed.level === "string" ? parsed.level : initialPreferences.level,
+      trainingMode:
+        typeof parsed.trainingMode === "string"
+          ? parsed.trainingMode
+          : initialPreferences.trainingMode,
+      academicYear:
+        typeof parsed.academicYear === "string"
+          ? parsed.academicYear
+          : initialPreferences.academicYear,
+    };
+  } catch {
+    return initialPreferences;
+  }
+}
+
+function writeSavedPreferences(draft: ApplicationDraft): boolean {
+  try {
+    // Persist only non-sensitive program choices; never write personal data to browser storage.
+    const preferences: ApplicationPreferences = {
+      program: draft.program,
+      level: draft.level,
+      trainingMode: draft.trainingMode,
+      academicYear: draft.academicYear,
+    };
+    window.sessionStorage.setItem(PREFERENCES_KEY, JSON.stringify(preferences));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function clearSavedPreferences() {
+  try {
+    window.localStorage.removeItem(LEGACY_DRAFT_KEY);
+    window.sessionStorage.removeItem(PREFERENCES_KEY);
+  } catch {
+    // Storage may be unavailable; the in-memory draft still works.
+  }
+}
+
 export default function ApplicationFormPage() {
   const locale = useLocale();
+  const t = useTranslations("applyForm");
   const router = useRouter();
   const [step, setStep] = React.useState(0);
-  const [draft, setDraft] = React.useState<ApplicationDraft>(() => {
-    if (typeof window === "undefined") return initialDraft;
-    try {
-      const raw = localStorage.getItem(DRAFT_KEY);
-      return raw ? { ...initialDraft, ...JSON.parse(raw) } : initialDraft;
-    } catch {
-      return initialDraft;
-    }
-  });
+  const [draft, setDraft] = React.useState<ApplicationDraft>(() => ({
+    ...initialDraft,
+    ...readSavedPreferences(),
+  }));
   const [savedNotice, setSavedNotice] = React.useState(false);
 
   const updateField = (field: keyof ApplicationDraft, value: string) => {
@@ -79,13 +136,12 @@ export default function ApplicationFormPage() {
   };
 
   const saveDraft = () => {
-    localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
-    setSavedNotice(true);
+    setSavedNotice(writeSavedPreferences(draft));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    localStorage.removeItem(DRAFT_KEY);
+    clearSavedPreferences();
     router.push(`/${locale}/dashboard`);
   };
 
@@ -102,13 +158,17 @@ export default function ApplicationFormPage() {
             </p>
           </div>
           <Button type="button" variant="neutral" size="md" onClick={saveDraft}>
-            Save draft
+            {t("saveDraft")}
           </Button>
         </div>
 
         {savedNotice && (
-          <div className="rounded-lg bg-[var(--iufip-success-tint)] px-4 py-2.5 text-xs font-medium text-[var(--iufip-success-fg)]">
-            Draft saved locally. You can resume anytime.
+          <div
+            role="status"
+            aria-live="polite"
+            className="rounded-lg bg-[var(--iufip-success-tint)] px-4 py-2.5 text-xs font-medium text-[var(--iufip-success-fg)]"
+          >
+            {t("draftSaved")}
           </div>
         )}
 
