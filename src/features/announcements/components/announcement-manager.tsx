@@ -49,10 +49,11 @@ export function AnnouncementManager() {
     {
       key: "title",
       header: t("colTitle"),
+      className: "min-w-[280px] py-3",
       cell: (announcement) => (
         <div>
-          <span className="font-medium">{announcement.title}</span>
-          <p className="mt-0.5 line-clamp-2 max-w-[360px] text-xs text-[var(--iufip-text-secondary)]">
+          <p className="font-medium leading-5">{announcement.title}</p>
+          <p className="mt-1 line-clamp-2 max-w-[520px] text-xs leading-[18px] text-[var(--iufip-text-secondary)]">
             {announcement.body}
           </p>
         </div>
@@ -61,8 +62,9 @@ export function AnnouncementManager() {
     {
       key: "audience",
       header: t("colAudience"),
+      className: "py-3",
       cell: (announcement) => (
-        <span className="text-xs text-[var(--iufip-text-secondary)]">
+        <span className="text-xs leading-[18px] text-[var(--iufip-text-secondary)]">
           {formatAudiences(announcement.audiences)}
         </span>
       ),
@@ -70,6 +72,7 @@ export function AnnouncementManager() {
     {
       key: "status",
       header: t("colStatus"),
+      className: "whitespace-nowrap py-3",
       cell: (announcement) => (
         <Badge variant={STATUS_VARIANTS[announcement.status]}>
           {t(`status.${announcement.status}`)}
@@ -79,6 +82,7 @@ export function AnnouncementManager() {
     {
       key: "updatedAt",
       header: t("colUpdated"),
+      className: "whitespace-nowrap py-3",
       cell: (announcement) =>
         formatDateTime(
           announcement.publishedAt ?? announcement.updatedAt,
@@ -88,9 +92,10 @@ export function AnnouncementManager() {
     {
       key: "actions",
       header: t("colActions"),
+      className: "whitespace-nowrap py-3",
       cell: (announcement) =>
         announcement.status === "DRAFT" ? (
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             <Button
               size="sm"
               variant="ghost"
