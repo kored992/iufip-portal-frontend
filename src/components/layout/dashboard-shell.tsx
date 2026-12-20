@@ -65,8 +65,16 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       return [{ label: tNav("myReRegistration") }];
     }
 
+    if (context.role === "STUDENT" && context.section === "transfer") {
+      return [{ label: tNav("myTransfer") }];
+    }
+
     if (context.role === "ADMISSIONS" && context.section === "re-registration") {
       return [{ label: tNav("reRegistration") }];
+    }
+
+    if (context.role === "ADMISSIONS" && context.section === "transfer") {
+      return [{ label: tNav("transfers") }];
     }
 
     if (context.area === "admin" && context.subsection === "re-registration") {

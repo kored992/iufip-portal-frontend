@@ -9,6 +9,7 @@ import {
   BookOpen01Icon,
   UserCheck01Icon,
   File01Icon,
+  ArrowLeftRightIcon,
 } from "@hugeicons/core-free-icons";
 import type { ReactNode } from "react";
 
@@ -31,6 +32,8 @@ export const ROLE_NAV_ITEMS: NavItem[] = [
   { key: "classLists", href: "/teacher/classes", icon: <HugeiconsIcon icon={UserCheck01Icon} {...iconProps} />, roles: ["TEACHER"] },
   { key: "myReRegistration", href: "/student/re-registration", icon: <HugeiconsIcon icon={File01Icon} {...iconProps} />, roles: ["STUDENT"] },
   { key: "reRegistration", href: "/admissions/re-registration", icon: <HugeiconsIcon icon={UserCheck01Icon} {...iconProps} />, roles: ["ADMISSIONS", "ACADEMIC_AFFAIRS"] },
+  { key: "myTransfer", href: "/student/transfer", icon: <HugeiconsIcon icon={ArrowLeftRightIcon} {...iconProps} />, roles: ["STUDENT"] },
+  { key: "transfers", href: "/admissions/transfer", icon: <HugeiconsIcon icon={ArrowLeftRightIcon} {...iconProps} />, roles: ["ADMISSIONS", "ACADEMIC_AFFAIRS"] },
   { key: "reRegistrationWindows", href: "/dashboard/admin/re-registration", icon: <HugeiconsIcon icon={Calendar03Icon} {...iconProps} />, roles: ["TECH_ADMIN", "MANAGEMENT", "ACADEMIC_AFFAIRS"] },
   { key: "users", href: "/dashboard/admin/users", icon: <HugeiconsIcon icon={UserGroupIcon} {...iconProps} />, roles: ["TECH_ADMIN", "MANAGEMENT"] },
   { key: "auditLog", href: "/dashboard/admin/audit-logs", icon: <HugeiconsIcon icon={Shield01Icon} {...iconProps} />, roles: ["TECH_ADMIN"] },
