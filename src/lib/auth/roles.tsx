@@ -11,6 +11,7 @@ import {
   File01Icon,
   ArrowLeftRightIcon,
   Megaphone01Icon,
+  Analytics01Icon,
 } from "@hugeicons/core-free-icons";
 import type { ReactNode } from "react";
 
@@ -29,6 +30,7 @@ const iconProps = { size: 20, variant: "stroke-rounded" as const };
 export const ROLE_NAV_ITEMS: NavItem[] = [
   { key: "teacherDashboard", href: "/teacher", icon: <HugeiconsIcon icon={DashboardSquare01Icon} {...iconProps} />, roles: ["TEACHER"] },
   { key: "dashboard", href: "/dashboard", icon: <HugeiconsIcon icon={DashboardSquare01Icon} {...iconProps} />, roles: ["TECH_ADMIN", "MANAGEMENT", "ACADEMIC_AFFAIRS", "ADMISSIONS", "APPLICANT", "STUDENT", "ACCOUNTING"] },
+  { key: "reports", href: "/reports", icon: <HugeiconsIcon icon={Analytics01Icon} {...iconProps} />, roles: ["ADMISSIONS", "ACADEMIC_AFFAIRS", "MANAGEMENT", "TECH_ADMIN"] },
   { key: "mySubjects", href: "/teacher/subjects", icon: <HugeiconsIcon icon={BookOpen01Icon} {...iconProps} />, roles: ["TEACHER"] },
   { key: "classLists", href: "/teacher/classes", icon: <HugeiconsIcon icon={UserCheck01Icon} {...iconProps} />, roles: ["TEACHER"] },
   { key: "myReRegistration", href: "/student/re-registration", icon: <HugeiconsIcon icon={File01Icon} {...iconProps} />, roles: ["STUDENT"] },
