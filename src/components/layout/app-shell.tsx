@@ -146,32 +146,39 @@ export function AppShell({
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between bg-[var(--iufip-white)] px-4 lg:px-8">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 bg-[var(--iufip-white)] px-4 lg:px-8">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="rounded-lg p-2 text-[var(--iufip-text)] hover:bg-[var(--iufip-input-bg)] lg:hidden cursor-pointer"
+              className="shrink-0 rounded-lg p-2 text-[var(--iufip-text)] hover:bg-[var(--iufip-input-bg)] lg:hidden cursor-pointer"
             >
               <HugeiconsIcon icon={Menu01Icon} size={20} strokeWidth={1.75} />
             </button>
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm">
-              <span className="font-medium text-[var(--iufip-text-muted)]">
+            <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 text-sm">
+              <span className="hidden shrink-0 font-medium text-[var(--iufip-text-muted)] sm:inline">
                 IUFIP
               </span>
               {breadcrumbs.map((crumb, idx) => (
                 <React.Fragment key={idx}>
-                  <span className="text-[var(--iufip-text-muted)]">/</span>
+                  <span
+                    className={cn(
+                      "shrink-0 text-[var(--iufip-text-muted)]",
+                      idx === 0 && "hidden sm:inline"
+                    )}
+                  >
+                    /
+                  </span>
                   {crumb.href ? (
                     <Link
                       href={`/${locale}${crumb.href}`}
-                      className="font-medium text-[var(--iufip-text-secondary)] hover:text-[var(--iufip-text)]"
+                      className="min-w-0 truncate font-medium text-[var(--iufip-text-secondary)] hover:text-[var(--iufip-text)]"
                     >
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span className="font-semibold text-[var(--iufip-text)]">
+                    <span className="min-w-0 truncate font-semibold text-[var(--iufip-text)]">
                       {crumb.label}
                     </span>
                   )}
@@ -180,7 +187,7 @@ export function AppShell({
             </nav>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <div className="flex items-center rounded-full bg-[var(--iufip-input-bg)] p-0.5 text-xs font-medium">
               <button
                 type="button"
@@ -217,8 +224,17 @@ export function AppShell({
               <HugeiconsIcon icon={Notification01Icon} size={20} strokeWidth={1.75} />
             </Link>
 
-            <div className="flex h-8 items-center rounded-full bg-[var(--iufip-selected)] px-3 text-xs font-semibold text-[var(--iufip-navy)]">
-              {userName}
+            <div
+              title={userName}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--iufip-selected)] text-xs font-semibold text-[var(--iufip-navy)] sm:w-auto sm:px-3"
+            >
+              <span className="sr-only">{userName}</span>
+              <span aria-hidden="true" className="sm:hidden">
+                {userName.trim().charAt(0).toUpperCase() || "?"}
+              </span>
+              <span aria-hidden="true" className="hidden truncate sm:inline">
+                {userName}
+              </span>
             </div>
           </div>
         </header>

@@ -17,7 +17,8 @@ interface WorkspaceContext {
     | "admin"
     | "dashboard"
     | "announcements"
-    | "notifications";
+    | "notifications"
+    | "reports";
   section?: string;
   subsection?: string;
 }
@@ -46,6 +47,9 @@ function resolveContext(pathname: string): WorkspaceContext {
   }
   if (areaSegment === "notifications") {
     return { role: "ADMISSIONS", area: "notifications" };
+  }
+  if (areaSegment === "reports") {
+    return { role: "ADMISSIONS", area: "reports" };
   }
   if (areaSegment === "dashboard" && section === "admin") {
     return {
@@ -97,6 +101,10 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
     if (context.area === "notifications") {
       return [{ label: tNav("notifications") }];
+    }
+
+    if (context.area === "reports") {
+      return [{ label: tNav("reports") }];
     }
 
     if (context.area === "admin" && context.subsection === "re-registration") {
