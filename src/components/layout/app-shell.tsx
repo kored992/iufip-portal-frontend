@@ -208,13 +208,14 @@ export function AppShell({
               </button>
             </div>
 
-            <button
-              type="button"
+            <Link
+              href={`/${locale}/notifications`}
               aria-label={t("notifications")}
+              title={t("notifications")}
               className="rounded-full p-2 text-[var(--iufip-text-secondary)] hover:bg-[var(--iufip-input-bg)] cursor-pointer"
             >
               <HugeiconsIcon icon={Notification01Icon} size={20} strokeWidth={1.75} />
-            </button>
+            </Link>
 
             <div className="flex h-8 items-center rounded-full bg-[var(--iufip-selected)] px-3 text-xs font-semibold text-[var(--iufip-navy)]">
               {userName}
