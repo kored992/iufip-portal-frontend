@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { DataTable, type ColumnDef } from "@/components/tables/data-table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,11 +13,12 @@ import { CreateYearDialog } from "./create-year-dialog";
 
 export function AcademicYearsManager() {
   const t = useTranslations("academicYears");
+  const locale = useLocale();
   const { data, isLoading, hasError, refetch } = useAcademicYears();
   const [createOpen, setCreateOpen] = React.useState(false);
 
   const handleSetActive = async (id: string) => {
-    if (!confirm("Are you sure you want to set this as the active academic year?")) return;
+    if (!confirm(t("confirmSetActive"))) return;
     await academicYearsService.setActive(id);
     refetch();
   };
@@ -31,12 +32,12 @@ export function AcademicYearsManager() {
     {
       key: "startDate",
       header: t("colStart"),
-      cell: (y) => new Date(y.startDate).toLocaleDateString(),
+      cell: (y) => new Date(y.startDate).toLocaleDateString(locale),
     },
     {
       key: "endDate",
       header: t("colEnd"),
-      cell: (y) => new Date(y.endDate).toLocaleDateString(),
+      cell: (y) => new Date(y.endDate).toLocaleDateString(locale),
     },
     {
       key: "status",

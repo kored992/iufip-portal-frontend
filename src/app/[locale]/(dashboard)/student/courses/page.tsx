@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { AppShell } from "@/components/layout/app-shell";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -42,30 +43,32 @@ const MOCK_COURSES: StudentCourseRow[] = [
 ];
 
 export default function StudentCoursesPage() {
+  const t = useTranslations("studentCourses");
+  const tNav = useTranslations("nav");
   const columns: ColumnDef<StudentCourseRow>[] = [
     {
       key: "ueCode",
-      header: "UE",
+      header: t("colUe"),
       cell: (c) => <Badge variant="info">{c.ueCode}</Badge>,
     },
     {
       key: "subjectName",
-      header: "Subject",
+      header: t("colSubject"),
       cell: (c) => <span className="font-medium">{c.subjectName}</span>,
     },
     {
       key: "teacher",
-      header: "Teacher",
+      header: t("colTeacher"),
       cell: (c) => c.teacher,
     },
     {
       key: "coefficient",
-      header: "Coeff.",
+      header: t("colCoefficient"),
       cell: (c) => c.coefficient,
     },
     {
       key: "credits",
-      header: "Credits",
+      header: t("colCredits"),
       cell: (c) => c.credits,
     },
   ];
@@ -74,25 +77,33 @@ export default function StudentCoursesPage() {
     <AppShell
       userRole="STUDENT"
       userName="Amina Diallo"
-      breadcrumbs={[{ label: "My Program & Courses" }]}
+      breadcrumbs={[{ label: tNav("myCourses") }]}
     >
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-[28px] font-semibold leading-[36px] text-[var(--iufip-text)]">
-              My Program & Courses
+              {t("title")}
             </h1>
             <p className="text-sm text-[var(--iufip-text-secondary)]">
-              ISS · L1 · Cohort 2026-A · Group G2 · Semester 1
+              {t("summary", {
+                program: "ISS",
+                level: "L1",
+                cohort: "2026-A",
+                group: "G2",
+                semester: "1",
+              })}
             </p>
           </div>
-          <Badge variant="success">Registered · IUFIP-2026-0103</Badge>
+          <Badge variant="success">
+            {t("registered", { studentId: "IUFIP-2026-0103" })}
+          </Badge>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-3">
           <Card>
             <p className="text-xs font-medium text-[var(--iufip-text-muted)]">
-              Program
+              {t("programLabel")}
             </p>
             <p className="mt-1 text-lg font-semibold text-[var(--iufip-text)]">
               ISS — L1
@@ -100,7 +111,7 @@ export default function StudentCoursesPage() {
           </Card>
           <Card>
             <p className="text-xs font-medium text-[var(--iufip-text-muted)]">
-              Cohort / Group
+              {t("cohortGroupLabel")}
             </p>
             <p className="mt-1 text-lg font-semibold text-[var(--iufip-text)]">
               2026-A / G2
@@ -108,7 +119,7 @@ export default function StudentCoursesPage() {
           </Card>
           <Card>
             <p className="text-xs font-medium text-[var(--iufip-text-muted)]">
-              Semester Credits
+              {t("semesterCreditsLabel")}
             </p>
             <p className="mt-1 text-lg font-semibold text-[var(--iufip-text)]">
               9

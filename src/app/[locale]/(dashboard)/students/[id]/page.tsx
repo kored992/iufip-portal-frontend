@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { AppShell } from "@/components/layout/app-shell";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -11,15 +12,18 @@ type TabKey = "profile" | "enrolment" | "documents" | "history";
 
 export default function StudentFilePage() {
   const params = useParams<{ id: string }>();
+  const t = useTranslations("studentFile");
+  const tNav = useTranslations("nav");
+  const tCommon = useTranslations("common");
   const [tab, setTab] = React.useState<TabKey>("profile");
 
   return (
     <AppShell
       userRole="ADMISSIONS"
-      userName="Admissions Office"
+      userName={tCommon("admissionsOffice")}
       breadcrumbs={[
-        { label: "Students", href: "/students" },
-        { label: params.id ?? "Student File" },
+        { label: tNav("students"), href: "/students" },
+        { label: params.id ?? t("breadcrumbFallback") },
       ]}
     >
       <div className="space-y-6">
@@ -29,10 +33,15 @@ export default function StudentFilePage() {
               Amina Diallo — IUFIP-2026-0103
             </h1>
             <p className="text-sm text-[var(--iufip-text-secondary)]">
-              ISS · L1 · Cohort 2026-A · Group G2
+              {t("summary", {
+                program: "ISS",
+                level: "L1",
+                cohort: "2026-A",
+                group: "G2",
+              })}
             </p>
           </div>
-          <Badge variant="success">Active</Badge>
+          <Badge variant="success">{t("active")}</Badge>
         </div>
 
         {/* Filled Selected Tabs */}
@@ -50,7 +59,7 @@ export default function StudentFilePage() {
                     : "bg-[var(--iufip-white)] text-[var(--iufip-text-secondary)] hover:bg-[var(--iufip-input-bg)]"
                 )}
               >
-                {key}
+                {t(`tabs.${key}`)}
               </button>
             )
           )}
@@ -59,16 +68,16 @@ export default function StudentFilePage() {
         {tab === "profile" && (
           <Card className="space-y-2 text-sm">
             <CardHeader className="mb-2">
-              <CardTitle>Personal Profile</CardTitle>
+              <CardTitle>{t("personalProfile")}</CardTitle>
             </CardHeader>
             <p>
-              <strong>Student ID:</strong> IUFIP-2026-0103
+              <strong>{t("studentIdLabel")}</strong> IUFIP-2026-0103
             </p>
             <p>
-              <strong>Email:</strong> amina.diallo@example.com
+              <strong>{t("emailLabel")}</strong> amina.diallo@example.com
             </p>
             <p>
-              <strong>Phone:</strong> +225 07 00 00 00 00
+              <strong>{t("phoneLabel")}</strong> +225 07 00 00 00 00
             </p>
           </Card>
         )}
@@ -76,16 +85,16 @@ export default function StudentFilePage() {
         {tab === "enrolment" && (
           <Card className="space-y-2 text-sm">
             <CardHeader className="mb-2">
-              <CardTitle>Current Enrolment</CardTitle>
+              <CardTitle>{t("currentEnrolment")}</CardTitle>
             </CardHeader>
             <p>
-              <strong>Academic Year:</strong> 2026–2027
+              <strong>{t("academicYearLabel")}</strong> 2026–2027
             </p>
             <p>
-              <strong>Program:</strong> ISS (L1 — In-person)
+              <strong>{t("programLabel")}</strong> {t("programValue")}
             </p>
             <p>
-              <strong>Cohort / Group:</strong> 2026-A / G2
+              <strong>{t("cohortGroupLabel")}</strong> 2026-A / G2
             </p>
           </Card>
         )}
@@ -93,10 +102,10 @@ export default function StudentFilePage() {
         {tab === "documents" && (
           <Card className="space-y-2 text-sm">
             <CardHeader className="mb-2">
-              <CardTitle>Uploaded Documents</CardTitle>
+              <CardTitle>{t("uploadedDocuments")}</CardTitle>
             </CardHeader>
             <p className="text-[var(--iufip-text-secondary)]">
-              Highest Diploma, Academic Transcripts, National ID Card (Verified)
+              {t("documentsSummary")}
             </p>
           </Card>
         )}
@@ -104,10 +113,10 @@ export default function StudentFilePage() {
         {tab === "history" && (
           <Card className="space-y-2 text-sm">
             <CardHeader className="mb-2">
-              <CardTitle>Enrolment & Status History</CardTitle>
+              <CardTitle>{t("historyTitle")}</CardTitle>
             </CardHeader>
-            <p>2026-12-18 — Registration validated · Student ID assigned</p>
-            <p>2026-12-15 — Admitted to ISS L1</p>
+            <p>{t("historyValidated")}</p>
+            <p>{t("historyAdmitted")}</p>
           </Card>
         )}
       </div>

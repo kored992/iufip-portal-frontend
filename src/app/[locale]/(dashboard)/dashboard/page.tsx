@@ -7,11 +7,13 @@ import { Badge } from "@/components/ui/badge";
 
 export default function DashboardPage() {
   const t = useTranslations("nav");
+  const tHome = useTranslations("dashboardHome");
+  const tCommon = useTranslations("common");
 
   return (
     <AppShell
       userRole="ADMISSIONS"
-      userName="Admissions Office"
+      userName={tCommon("admissionsOffice")}
       breadcrumbs={[{ label: t("dashboard") }]}
     >
       <div className="space-y-6">
@@ -24,9 +26,9 @@ export default function DashboardPage() {
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           <Card>
             <CardHeader>
-              <CardTitle>M1 Foundation</CardTitle>
+              <CardTitle>{tHome("foundationTitle")}</CardTitle>
             </CardHeader>
-            <Badge variant="success">Ready</Badge>
+            <Badge variant="success">{tHome("ready")}</Badge>
           </Card>
         </div>
       </div>

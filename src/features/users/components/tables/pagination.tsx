@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +23,7 @@ export function Pagination({
   onLimitChange,
   className,
 }: PaginationProps) {
+  const t = useTranslations("common.pagination");
   const totalPages = Math.max(1, Math.ceil(total / limit));
   const from = total === 0 ? 0 : (page - 1) * limit + 1;
   const to = Math.min(page * limit, total);
@@ -34,11 +36,11 @@ export function Pagination({
       )}
     >
       <div className="flex items-center gap-2">
-        <span>Rows per page</span>
+        <span>{t("perPage")}</span>
         <select
           value={limit}
           onChange={(e) => onLimitChange(Number(e.target.value))}
-          aria-label="Rows per page"
+          aria-label={t("perPage")}
           className="h-9 rounded-md border border-[var(--iufip-row-alt)] bg-[var(--iufip-input-bg)] px-2 text-sm text-[var(--iufip-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--iufip-blue)]"
         >
           {LIMIT_OPTIONS.map((n) => (
@@ -50,9 +52,7 @@ export function Pagination({
       </div>
 
       <div className="flex items-center gap-3">
-        <span>
-          {from}–{to} of {total}
-        </span>
+        <span>{t("showing", { from, to, total })}</span>
         <div className="flex items-center gap-1">
           <Button
             size="sm"
@@ -60,10 +60,10 @@ export function Pagination({
             onClick={() => onPageChange(page - 1)}
             disabled={page <= 1}
           >
-            Prev
+            {t("previous")}
           </Button>
           <span className="px-2 tabular-nums">
-            {page} / {totalPages}
+            {t("pageOf", { page, total: totalPages })}
           </span>
           <Button
             size="sm"
@@ -71,7 +71,7 @@ export function Pagination({
             onClick={() => onPageChange(page + 1)}
             disabled={page >= totalPages}
           >
-            Next
+            {t("next")}
           </Button>
         </div>
       </div>

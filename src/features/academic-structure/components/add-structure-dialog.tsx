@@ -12,19 +12,16 @@ import { Select } from "@/components/ui/select";
 import { academicStructureService } from "../services/academic-structure-service";
 import type { Faculty } from "../types";
 
-const facultySchema = z.object({
-  name: z.string().min(2, "Name is required"),
-  code: z.string().min(2, "Code is required"),
-});
+type FacultyValues = {
+  name: string;
+  code: string;
+};
 
-const deptSchema = z.object({
-  facultyId: z.string().min(1, "Faculty is required"),
-  name: z.string().min(2, "Name is required"),
-  code: z.string().min(2, "Code is required"),
-});
-
-type FacultyValues = z.infer<typeof facultySchema>;
-type DeptValues = z.infer<typeof deptSchema>;
+type DeptValues = {
+  facultyId: string;
+  name: string;
+  code: string;
+};
 
 interface AddStructureDialogProps {
   type: "faculty" | "department" | null;
@@ -35,7 +32,18 @@ interface AddStructureDialogProps {
 
 export function AddStructureDialog({ type, faculties, onClose, onCreated }: AddStructureDialogProps) {
   const t = useTranslations("academicStructure");
-  
+
+  const facultySchema = z.object({
+    name: z.string().min(2, t("validation.nameRequired")),
+    code: z.string().min(2, t("validation.codeRequired")),
+  });
+
+  const deptSchema = z.object({
+    facultyId: z.string().min(1, t("validation.facultyRequired")),
+    name: z.string().min(2, t("validation.nameRequired")),
+    code: z.string().min(2, t("validation.codeRequired")),
+  });
+
   const facultyForm = useForm<FacultyValues>({ resolver: zodResolver(facultySchema) });
   const deptForm = useForm<DeptValues>({ resolver: zodResolver(deptSchema) });
 
@@ -52,7 +60,7 @@ export function AddStructureDialog({ type, faculties, onClose, onCreated }: AddS
       onCreated();
       onClose();
     } catch {
-      alert("Failed to create");
+      alert(t("createError"));
     }
   };
 

@@ -35,8 +35,8 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
             {tCommon("appName")}
           </h1>
           <p className="text-sm leading-relaxed text-[#D4E1F5]">
-            University Institute for Professional Training and Immersion —
-            Admissions, Academic Records, and Student Services.
+            {tCommon("institutionLongName")} —{" "}
+            {tCommon("institutionTagline")}
           </p>
         </div>
         <div className="text-xs text-[#9DB3D4]">

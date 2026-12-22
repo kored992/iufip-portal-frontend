@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 import * as React from "react";
 
 export type ColumnDef<T> = {
@@ -33,6 +34,7 @@ export function DataTable<T>({
   onRowClick,
   className,
 }: DataTableProps<T>) {
+  const t = useTranslations("common");
   const [hoveredId, setHoveredId] = React.useState<string | null>(null);
 
   if (loading && rows.length === 0) {
@@ -55,7 +57,7 @@ export function DataTable<T>({
     return (
       <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--iufip-row-alt)] bg-[var(--iufip-white)] px-6 py-16 text-center">
         <p className="text-base font-medium text-[var(--iufip-text)]">
-          {emptyTitle ?? "No results"}
+          {emptyTitle ?? t("noResults")}
         </p>
         {emptyDescription && (
           <p className="text-sm text-[var(--iufip-text-secondary)]">

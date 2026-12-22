@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { AppShell } from "@/components/layout/app-shell";
 import { DataTable, type ColumnDef } from "@/components/ui/data-table";
 import { Badge, type BadgeVariant } from "@/components/ui/badge";
@@ -69,20 +69,29 @@ const MOCK_APPLICATIONS: ApplicationRow[] = [
   },
 ];
 
-const STATUS_BADGE: Record<
-  ApplicationRow["status"],
-  { label: string; variant: BadgeVariant }
-> = {
-  received: { label: "Received", variant: "neutral" },
-  under_review: { label: "Under review", variant: "info" },
-  awaiting_information: { label: "Awaiting info", variant: "warning" },
-  interview: { label: "Interview", variant: "info" },
-  admitted: { label: "Admitted", variant: "success" },
-  not_admitted: { label: "Not admitted", variant: "error" },
+const STATUS_VARIANTS: Record<ApplicationRow["status"], BadgeVariant> = {
+  received: "neutral",
+  under_review: "info",
+  awaiting_information: "warning",
+  interview: "info",
+  admitted: "success",
+  not_admitted: "error",
 };
+
+const STATUS_KEYS = [
+  "received",
+  "under_review",
+  "awaiting_information",
+  "interview",
+  "admitted",
+  "not_admitted",
+] as const;
 
 export default function AdmissionsApplicationsPage() {
   const locale = useLocale();
+  const t = useTranslations("admissionsQueue");
+  const tNav = useTranslations("nav");
+  const tCommon = useTranslations("common");
   const [search, setSearch] = React.useState("");
   const [programFilter, setProgramFilter] = React.useState("ALL");
   const [statusFilter, setStatusFilter] = React.useState("ALL");
@@ -106,39 +115,40 @@ export default function AdmissionsApplicationsPage() {
   const columns: ColumnDef<ApplicationRow>[] = [
     {
       key: "reference",
-      header: "Reference",
+      header: t("colReference"),
       cell: (row) => <span className="font-medium">{row.reference}</span>,
     },
     {
       key: "applicantName",
-      header: "Applicant",
+      header: t("colApplicant"),
       cell: (row) => row.applicantName,
     },
     {
       key: "program",
-      header: "Program",
+      header: t("colProgram"),
       cell: (row) => `${row.program} · ${row.level}`,
     },
     {
       key: "trainingMode",
-      header: "Mode",
+      header: t("colMode"),
       cell: (row) => row.trainingMode,
     },
     {
       key: "status",
-      header: "Status",
-      cell: (row) => {
-        const meta = STATUS_BADGE[row.status];
-        return <Badge variant={meta.variant}>{meta.label}</Badge>;
-      },
+      header: t("colStatus"),
+      cell: (row) => (
+        <Badge variant={STATUS_VARIANTS[row.status]}>
+          {t(`status.${row.status}`)}
+        </Badge>
+      ),
     },
     {
       key: "actions",
-      header: "Actions",
+      header: t("colActions"),
       cell: (row) => (
         <Link href={`/${locale}/admissions/applications/${row.id}`}>
           <Button variant="secondary" size="sm">
-            Review
+            {t("review")}
           </Button>
         </Link>
       ),
@@ -148,28 +158,30 @@ export default function AdmissionsApplicationsPage() {
   return (
     <AppShell
       userRole="ADMISSIONS"
-      userName="Admissions Office"
-      breadcrumbs={[{ label: "Applications" }]}
+      userName={tCommon("admissionsOffice")}
+      breadcrumbs={[{ label: tNav("applications") }]}
     >
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h1 className="text-[28px] font-semibold leading-[36px] text-[var(--iufip-text)]">
-            Admissions Queue
+            {t("title")}
           </h1>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
           <Input
-            placeholder="Search by name or reference..."
+            placeholder={t("searchPlaceholder")}
+            aria-label={t("searchPlaceholder")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
           <select
             value={programFilter}
             onChange={(e) => setProgramFilter(e.target.value)}
+            aria-label={t("colProgram")}
             className="h-11 rounded-lg bg-[var(--iufip-input-bg)] px-3.5 text-sm text-[var(--iufip-text)]"
           >
-            <option value="ALL">All programs</option>
+            <option value="ALL">{t("allPrograms")}</option>
             <option value="ISS">ISS</option>
             <option value="AHRM">AHRM</option>
             <option value="EGP">EGP</option>
@@ -178,15 +190,15 @@ export default function AdmissionsApplicationsPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
+            aria-label={t("colStatus")}
             className="h-11 rounded-lg bg-[var(--iufip-input-bg)] px-3.5 text-sm text-[var(--iufip-text)]"
           >
-            <option value="ALL">All statuses</option>
-            <option value="received">Received</option>
-            <option value="under_review">Under review</option>
-            <option value="awaiting_information">Awaiting info</option>
-            <option value="interview">Interview</option>
-            <option value="admitted">Admitted</option>
-            <option value="not_admitted">Not admitted</option>
+            <option value="ALL">{t("allStatuses")}</option>
+            {STATUS_KEYS.map((key) => (
+              <option key={key} value={key}>
+                {t(`status.${key}`)}
+              </option>
+            ))}
           </select>
         </div>
 

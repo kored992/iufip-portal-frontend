@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { AppShell } from "@/components/layout/app-shell";
 import { Card } from "@/components/ui/card";
@@ -9,30 +9,33 @@ import { Badge } from "@/components/ui/badge";
 
 export default function AdmissionLetterPage() {
   const locale = useLocale();
+  const t = useTranslations("admissionLetter");
+  const tApplicant = useTranslations("applicantDashboard");
+  const tCommon = useTranslations("common");
 
   return (
     <AppShell
       userRole="APPLICANT"
       userName="Amina Diallo"
       breadcrumbs={[
-        { label: "My Application", href: "/applicant" },
-        { label: "Admission Letter" },
+        { label: tApplicant("title"), href: "/applicant" },
+        { label: t("title") },
       ]}
     >
       <div className="mx-auto max-w-3xl space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
           <div className="flex items-center gap-3">
             <h1 className="text-[28px] font-semibold leading-[36px] text-[var(--iufip-text)]">
-              Admission Letter
+              {t("title")}
             </h1>
-            <Badge variant="success">Admitted</Badge>
+            <Badge variant="success">{t("admitted")}</Badge>
           </div>
           <div className="flex items-center gap-3">
             <Link href={`/${locale}/applicant`}>
-              <Button variant="neutral">Back</Button>
+              <Button variant="neutral">{tCommon("back")}</Button>
             </Link>
             <Button variant="workflow" onClick={() => window.print()}>
-              Download / Print PDF
+              {t("downloadPrint")}
             </Button>
           </div>
         </div>
@@ -44,39 +47,35 @@ export default function AdmissionLetterPage() {
                 IUFIP International
               </p>
               <p className="text-xs text-[var(--iufip-text-muted)]">
-                University Institute for Professional Training and Immersion
+                {tCommon("institutionLongName")}
               </p>
             </div>
             <div className="text-right text-xs text-[var(--iufip-text-secondary)]">
-              <p>Reference: APP-2026-0142</p>
-              <p>Academic Year: 2026–2027</p>
+              <p>{t("reference", { reference: "APP-2026-0142" })}</p>
+              <p>{t("academicYear", { year: "2026–2027" })}</p>
             </div>
           </div>
 
           <div className="space-y-4 text-sm leading-relaxed text-[var(--iufip-text)]">
-            <p className="font-semibold">Dear Amina Diallo,</p>
+            <p className="font-semibold">{t("salutation", { name: "Amina Diallo" })}</p>
             <p>
-              We are pleased to inform you that your application to{" "}
-              <strong>IUFIP International</strong> has been approved. You are
-              hereby admitted to the following program:
+              {t("bodyIntroBefore")}{" "}
+              <strong>IUFIP International</strong> {t("bodyIntroAfter")}
             </p>
             <div className="rounded-lg bg-[var(--iufip-row-alt)] p-4">
               <p>
-                <strong>Program:</strong> ISS (Bachelor — Level L1)
+                <strong>{t("programLabel")}</strong> {t("programValue")}
               </p>
               <p>
-                <strong>Training Mode:</strong> In-person
+                <strong>{t("trainingModeLabel")}</strong> {t("trainingModeValue")}
               </p>
               <p>
-                <strong>Academic Year:</strong> 2026–2027
+                <strong>{t("academicYearLabel")}</strong> 2026–2027
               </p>
             </div>
-            <p>
-              Please complete your administrative registration in your applicant
-              portal to receive your official Student ID and class schedule.
-            </p>
+            <p>{t("registrationInstruction")}</p>
             <p className="pt-4 font-medium">
-              Admissions and Registration Office
+              {t("signOffOffice")}
               <br />
               IUFIP International
             </p>

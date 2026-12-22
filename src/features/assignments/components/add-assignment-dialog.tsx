@@ -10,13 +10,11 @@ import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { assignmentsService } from "../services/assignments-service";
 
-const schema = z.object({
-  teacherId: z.string().min(1, "Teacher is required"),
-  courseId: z.string().min(1, "Course is required"),
-  academicYearId: z.string().min(1, "Academic year is required"),
-});
-
-type FormValues = z.infer<typeof schema>;
+type FormValues = {
+  teacherId: string;
+  courseId: string;
+  academicYearId: string;
+};
 
 interface AddAssignmentDialogProps {
   open: boolean;
@@ -29,6 +27,11 @@ interface AddAssignmentDialogProps {
 
 export function AddAssignmentDialog({ open, onClose, onCreated, teachers, courses, academicYears }: AddAssignmentDialogProps) {
   const t = useTranslations("assignments");
+  const schema = z.object({
+    teacherId: z.string().min(1, t("validation.teacherRequired")),
+    courseId: z.string().min(1, t("validation.courseRequired")),
+    academicYearId: z.string().min(1, t("validation.academicYearRequired")),
+  });
   const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm<FormValues>({
     resolver: zodResolver(schema),
   });
@@ -40,7 +43,7 @@ export function AddAssignmentDialog({ open, onClose, onCreated, teachers, course
       onCreated();
       onClose();
     } catch {
-      alert("Failed to assign");
+      alert(t("createError"));
     }
   };
 

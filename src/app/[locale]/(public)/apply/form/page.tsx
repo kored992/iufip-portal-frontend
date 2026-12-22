@@ -51,12 +51,12 @@ const initialDraft: ApplicationDraft = {
   graduationYear: "",
 };
 
-const STEPS = [
-  "Program",
-  "Personal",
-  "Contacts",
-  "Education",
-  "Review",
+const STEP_KEYS = [
+  "program",
+  "personal",
+  "contacts",
+  "education",
+  "review",
 ] as const;
 
 const initialPreferences = {
@@ -122,6 +122,7 @@ function clearSavedPreferences() {
 export default function ApplicationFormPage() {
   const locale = useLocale();
   const t = useTranslations("applyForm");
+  const tCommon = useTranslations("common");
   const router = useRouter();
   const [step, setStep] = React.useState(0);
   const [draft, setDraft] = React.useState<ApplicationDraft>(() => ({
@@ -145,16 +146,25 @@ export default function ApplicationFormPage() {
     router.push(`/${locale}/dashboard`);
   };
 
+  const trainingMode =
+    draft.trainingMode === initialDraft.trainingMode
+      ? t("trainingModeDefault")
+      : draft.trainingMode;
+
   return (
     <div className="min-h-screen bg-[var(--iufip-page)] px-4 py-8 md:px-8">
       <div className="mx-auto max-w-3xl space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-[28px] font-semibold leading-[36px] text-[var(--iufip-text)]">
-              Online Application
+              {t("title")}
             </h1>
             <p className="text-sm text-[var(--iufip-text-secondary)]">
-              Step {step + 1} of {STEPS.length}: {STEPS[step]}
+              {t("stepProgress", {
+                step: step + 1,
+                total: STEP_KEYS.length,
+                label: t(`steps.${STEP_KEYS[step]}`),
+              })}
             </p>
           </div>
           <Button type="button" variant="neutral" size="md" onClick={saveDraft}>
@@ -174,15 +184,15 @@ export default function ApplicationFormPage() {
 
         {/* Stepper */}
         <div className="flex flex-wrap gap-2">
-          {STEPS.map((label, idx) => (
+          {STEP_KEYS.map((key, idx) => (
             <button
-              key={label}
+              key={key}
               type="button"
               onClick={() => setStep(idx)}
               className="cursor-pointer"
             >
               <Badge variant={idx === step ? "info" : idx < step ? "success" : "neutral"}>
-                {idx + 1}. {label}
+                {idx + 1}. {t(`steps.${key}`)}
               </Badge>
             </button>
           ))}
@@ -191,28 +201,28 @@ export default function ApplicationFormPage() {
         <form onSubmit={handleSubmit}>
           <Card className="space-y-6">
             <CardHeader className="mb-0">
-              <CardTitle>{STEPS[step]}</CardTitle>
+              <CardTitle>{t(`steps.${STEP_KEYS[step]}`)}</CardTitle>
             </CardHeader>
 
             {step === 0 && (
               <div className="grid gap-5 sm:grid-cols-2">
                 <Input
-                  label="Program"
+                  label={t("programLabel")}
                   value={draft.program}
                   onChange={(e) => updateField("program", e.target.value)}
                 />
                 <Input
-                  label="Level"
+                  label={t("levelLabel")}
                   value={draft.level}
                   onChange={(e) => updateField("level", e.target.value)}
                 />
                 <Input
-                  label="Training mode"
-                  value={draft.trainingMode}
+                  label={t("trainingModeLabel")}
+                  value={trainingMode}
                   onChange={(e) => updateField("trainingMode", e.target.value)}
                 />
                 <Input
-                  label="Academic year"
+                  label={t("academicYearLabel")}
                   value={draft.academicYear}
                   onChange={(e) => updateField("academicYear", e.target.value)}
                 />
@@ -222,28 +232,28 @@ export default function ApplicationFormPage() {
             {step === 1 && (
               <div className="grid gap-5 sm:grid-cols-2">
                 <Input
-                  label="First name"
+                  label={t("firstNameLabel")}
                   value={draft.firstName}
                   onChange={(e) => updateField("firstName", e.target.value)}
                 />
                 <Input
-                  label="Last name"
+                  label={t("lastNameLabel")}
                   value={draft.lastName}
                   onChange={(e) => updateField("lastName", e.target.value)}
                 />
                 <Input
                   type="date"
-                  label="Date of birth"
+                  label={t("dateOfBirthLabel")}
                   value={draft.dateOfBirth}
                   onChange={(e) => updateField("dateOfBirth", e.target.value)}
                 />
                 <Input
-                  label="Nationality"
+                  label={t("nationalityLabel")}
                   value={draft.nationality}
                   onChange={(e) => updateField("nationality", e.target.value)}
                 />
                 <Input
-                  label="National ID / Passport number"
+                  label={t("idNumberLabel")}
                   value={draft.idNumber}
                   onChange={(e) => updateField("idNumber", e.target.value)}
                 />
@@ -254,29 +264,29 @@ export default function ApplicationFormPage() {
               <div className="grid gap-5 sm:grid-cols-2">
                 <Input
                   type="email"
-                  label="Email address"
+                  label={t("emailLabel")}
                   value={draft.email}
                   onChange={(e) => updateField("email", e.target.value)}
                 />
                 <Input
                   type="tel"
-                  label="Phone number"
+                  label={t("phoneLabel")}
                   value={draft.phone}
                   onChange={(e) => updateField("phone", e.target.value)}
                 />
                 <Input
-                  label="Residential address"
+                  label={t("addressLabel")}
                   value={draft.address}
                   onChange={(e) => updateField("address", e.target.value)}
                 />
                 <Input
-                  label="Emergency contact name"
+                  label={t("emergencyNameLabel")}
                   value={draft.emergencyName}
                   onChange={(e) => updateField("emergencyName", e.target.value)}
                 />
                 <Input
                   type="tel"
-                  label="Emergency contact phone"
+                  label={t("emergencyPhoneLabel")}
                   value={draft.emergencyPhone}
                   onChange={(e) => updateField("emergencyPhone", e.target.value)}
                 />
@@ -286,17 +296,17 @@ export default function ApplicationFormPage() {
             {step === 3 && (
               <div className="grid gap-5 sm:grid-cols-2">
                 <Input
-                  label="Previous school / institution"
+                  label={t("previousSchoolLabel")}
                   value={draft.previousSchool}
                   onChange={(e) => updateField("previousSchool", e.target.value)}
                 />
                 <Input
-                  label="Highest diploma obtained"
+                  label={t("highestDiplomaLabel")}
                   value={draft.highestDiploma}
                   onChange={(e) => updateField("highestDiploma", e.target.value)}
                 />
                 <Input
-                  label="Graduation year"
+                  label={t("graduationYearLabel")}
                   value={draft.graduationYear}
                   onChange={(e) => updateField("graduationYear", e.target.value)}
                 />
@@ -306,18 +316,21 @@ export default function ApplicationFormPage() {
             {step === 4 && (
               <div className="space-y-3 text-sm text-[var(--iufip-text)]">
                 <p>
-                  <strong>Program:</strong> {draft.program} ({draft.level} —{" "}
-                  {draft.trainingMode}, {draft.academicYear})
+                  <strong>{t("reviewProgramLabel")}</strong> {draft.program} (
+                  {draft.level} — {trainingMode}, {draft.academicYear})
                 </p>
                 <p>
-                  <strong>Applicant:</strong> {draft.firstName} {draft.lastName}
+                  <strong>{t("reviewApplicantLabel")}</strong> {draft.firstName}{" "}
+                  {draft.lastName}
                 </p>
                 <p>
-                  <strong>Contact:</strong> {draft.email} / {draft.phone}
+                  <strong>{t("reviewContactLabel")}</strong> {draft.email} /{" "}
+                  {draft.phone}
                 </p>
                 <p>
-                  <strong>Education:</strong> {draft.highestDiploma} (
-                  {draft.previousSchool}, {draft.graduationYear})
+                  <strong>{t("reviewEducationLabel")}</strong>{" "}
+                  {draft.highestDiploma} ({draft.previousSchool},{" "}
+                  {draft.graduationYear})
                 </p>
               </div>
             )}
@@ -329,21 +342,21 @@ export default function ApplicationFormPage() {
                 disabled={step === 0}
                 onClick={() => setStep((s) => Math.max(0, s - 1))}
               >
-                Back
+                {tCommon("back")}
               </Button>
-              {step < STEPS.length - 1 ? (
+              {step < STEP_KEYS.length - 1 ? (
                 <Button
                   type="button"
                   variant="workflow"
                   onClick={() =>
-                    setStep((s) => Math.min(STEPS.length - 1, s + 1))
+                    setStep((s) => Math.min(STEP_KEYS.length - 1, s + 1))
                   }
                 >
-                  Continue
+                  {t("continue")}
                 </Button>
               ) : (
                 <Button type="submit" variant="workflow">
-                  Submit application
+                  {t("submitApplication")}
                 </Button>
               )}
             </div>

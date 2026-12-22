@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { AppShell } from "@/components/layout/app-shell";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +12,9 @@ import { FileUpload } from "@/components/forms/file-upload";
 
 export default function CompleteRegistrationPage() {
   const locale = useLocale();
+  const t = useTranslations("completeRegistration");
+  const tApplicant = useTranslations("applicantDashboard");
+  const tCommon = useTranslations("common");
   const router = useRouter();
   const [acceptedRules, setAcceptedRules] = React.useState(false);
   const [phone, setPhone] = React.useState("+225 07 00 00 00 00");
@@ -31,37 +34,36 @@ export default function CompleteRegistrationPage() {
       userRole="APPLICANT"
       userName="Amina Diallo"
       breadcrumbs={[
-        { label: "My Application", href: "/applicant" },
-        { label: "Complete Registration" },
+        { label: tApplicant("title"), href: "/applicant" },
+        { label: t("title") },
       ]}
     >
       <div className="mx-auto max-w-3xl space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-[28px] font-semibold leading-[36px] text-[var(--iufip-text)]">
-              Complete Registration
+              {t("title")}
             </h1>
             <p className="text-sm text-[var(--iufip-text-secondary)]">
-              Confirm your details, accept the Institute&apos;s rules, and submit
-              for administrative validation.
+              {t("subtitle")}
             </p>
           </div>
-          <Badge variant="success">Admitted · ISS L1</Badge>
+          <Badge variant="success">{t("badge")}</Badge>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <Card className="space-y-4">
             <CardHeader className="mb-0">
-              <CardTitle>Confirm Personal & Contact Details</CardTitle>
+              <CardTitle>{t("detailsTitle")}</CardTitle>
             </CardHeader>
             <div className="grid gap-4 sm:grid-cols-2">
               <Input
-                label="Phone number"
+                label={t("phoneLabel")}
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
               />
               <Input
-                label="Emergency contact"
+                label={t("emergencyContactLabel")}
                 value={emergencyContact}
                 onChange={(e) => setEmergencyContact(e.target.value)}
               />
@@ -70,17 +72,17 @@ export default function CompleteRegistrationPage() {
 
           <Card className="space-y-4">
             <CardHeader className="mb-0">
-              <CardTitle>Remaining Registration Document</CardTitle>
+              <CardTitle>{t("documentTitle")}</CardTitle>
             </CardHeader>
             <FileUpload
-              label="Medical / Insurance Certificate (Optional)"
+              label={t("medicalLabel")}
               accept=".pdf,.jpg,.jpeg,.png"
               maxSizeMB={5}
               onFileSelect={setMedicalFile}
             />
             {medicalFile && (
               <p className="text-xs text-[var(--iufip-success-fg)]">
-                Selected: {medicalFile.name}
+                {t("selectedFile", { filename: medicalFile.name })}
               </p>
             )}
           </Card>
@@ -93,10 +95,7 @@ export default function CompleteRegistrationPage() {
                 onChange={(e) => setAcceptedRules(e.target.checked)}
                 className="mt-1 h-4 w-4 rounded border-[var(--border)]"
               />
-              <span>
-                I confirm that all provided information is accurate and I accept
-                the academic and administrative rules of IUFIP International.
-              </span>
+              <span>{t("confirmLabel")}</span>
             </label>
 
             <div className="flex items-center justify-end gap-3 pt-2">
@@ -105,14 +104,14 @@ export default function CompleteRegistrationPage() {
                 variant="neutral"
                 onClick={() => router.push(`/${locale}/applicant`)}
               >
-                Cancel
+                {tCommon("cancel")}
               </Button>
               <Button
                 type="submit"
                 variant="workflow"
                 disabled={!acceptedRules}
               >
-                Submit registration
+                {t("submit")}
               </Button>
             </div>
           </Card>

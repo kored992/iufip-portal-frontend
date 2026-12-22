@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { AppShell } from "@/components/layout/app-shell";
 import { DataTable, type ColumnDef } from "@/components/ui/data-table";
 import { Badge } from "@/components/ui/badge";
@@ -45,6 +45,9 @@ const MOCK_STUDENTS: StudentRow[] = [
 
 export default function StudentsListPage() {
   const locale = useLocale();
+  const t = useTranslations("students");
+  const tNav = useTranslations("nav");
+  const tCommon = useTranslations("common");
   const [search, setSearch] = React.useState("");
   const [programFilter, setProgramFilter] = React.useState("ALL");
 
@@ -66,40 +69,40 @@ export default function StudentsListPage() {
   const columns: ColumnDef<StudentRow>[] = [
     {
       key: "studentId",
-      header: "Student ID",
+      header: t("colStudentId"),
       cell: (s) => <span className="font-medium">{s.studentId}</span>,
     },
     {
       key: "fullName",
-      header: "Full Name",
+      header: t("colFullName"),
       cell: (s) => s.fullName,
     },
     {
       key: "program",
-      header: "Program / Level",
+      header: t("colProgramLevel"),
       cell: (s) => `${s.program} · ${s.level}`,
     },
     {
       key: "cohort",
-      header: "Cohort / Group",
+      header: t("colCohortGroup"),
       cell: (s) => `${s.cohort} · ${s.group}`,
     },
     {
       key: "status",
-      header: "Status",
+      header: t("colStatus"),
       cell: (s) => (
         <Badge variant={s.status === "active" ? "success" : "error"}>
-          {s.status}
+          {t(`status.${s.status}`)}
         </Badge>
       ),
     },
     {
       key: "actions",
-      header: "Actions",
+      header: t("colActions"),
       cell: (s) => (
         <Link href={`/${locale}/students/${s.id}`}>
           <Button size="sm" variant="secondary">
-            View file
+            {t("viewFile")}
           </Button>
         </Link>
       ),
@@ -109,26 +112,28 @@ export default function StudentsListPage() {
   return (
     <AppShell
       userRole="ADMISSIONS"
-      userName="Admissions Office"
-      breadcrumbs={[{ label: "Students" }]}
+      userName={tCommon("admissionsOffice")}
+      breadcrumbs={[{ label: tNav("students") }]}
     >
       <div className="space-y-6">
         <h1 className="text-[28px] font-semibold leading-[36px] text-[var(--iufip-text)]">
-          Students
+          {t("title")}
         </h1>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <Input
-            placeholder="Search by student ID or name..."
+            placeholder={t("searchPlaceholder")}
+            aria-label={t("searchPlaceholder")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
           <select
             value={programFilter}
             onChange={(e) => setProgramFilter(e.target.value)}
+            aria-label={t("colProgramLevel")}
             className="h-11 rounded-lg bg-[var(--iufip-input-bg)] px-3.5 text-sm text-[var(--iufip-text)]"
           >
-            <option value="ALL">All programs</option>
+            <option value="ALL">{t("allPrograms")}</option>
             <option value="ISS">ISS</option>
             <option value="AHRM">AHRM</option>
             <option value="EGP">EGP</option>

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ViewIcon, ViewOffIcon } from "@hugeicons/core-free-icons";
 import { cn } from "@/lib/utils";
@@ -18,6 +19,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const inputId = id ?? generatedId;
     const isPassword = type === "password";
     const [visible, setVisible] = React.useState(false);
+    const t = useTranslations("common");
 
     const resolvedType = isPassword ? (visible ? "text" : "password") : type;
 
@@ -53,7 +55,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             <button
               type="button"
               onClick={() => setVisible((prev) => !prev)}
-              aria-label={visible ? "Hide password" : "Show password"}
+              aria-label={visible ? t("hidePassword") : t("showPassword")}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--iufip-text-muted)] hover:text-[var(--iufip-text)] cursor-pointer"
             >
               <HugeiconsIcon

@@ -11,15 +11,13 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { teachersService } from "../services/teachers-service";
 
-const schema = z.object({
-  firstName: z.string().min(2, "First name is required"),
-  lastName: z.string().min(2, "Last name is required"),
-  email: z.string().email("Invalid email"),
-  phone: z.string().min(5, "Phone is required"),
-  departmentId: z.string().min(1, "Department is required"),
-});
-
-type FormValues = z.infer<typeof schema>;
+type FormValues = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  departmentId: string;
+};
 
 interface AddTeacherDialogProps {
   open: boolean;
@@ -30,6 +28,13 @@ interface AddTeacherDialogProps {
 
 export function AddTeacherDialog({ open, onClose, onCreated, departments }: AddTeacherDialogProps) {
   const t = useTranslations("teachers");
+  const schema = z.object({
+    firstName: z.string().min(2, t("validation.firstNameRequired")),
+    lastName: z.string().min(2, t("validation.lastNameRequired")),
+    email: z.string().email(t("validation.invalidEmail")),
+    phone: z.string().min(5, t("validation.phoneRequired")),
+    departmentId: z.string().min(1, t("validation.departmentRequired")),
+  });
   const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm<FormValues>({
     resolver: zodResolver(schema),
   });
@@ -41,7 +46,7 @@ export function AddTeacherDialog({ open, onClose, onCreated, departments }: AddT
       onCreated();
       onClose();
     } catch {
-      alert("Failed to create");
+      alert(t("createError"));
     }
   };
 

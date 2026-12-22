@@ -15,6 +15,7 @@
     "noResults": "No matching results found",
     "emptyTitle": "Nothing here yet",
     "emptyDescription": "There are no records to display right now.",
+    "error": "Error",
     "errorTitle": "Something went wrong",
     "errorDescription": "We could not complete your request. Please try again.",
     "retry": "Try again",
@@ -23,8 +24,17 @@
     "language": "Language",
     "english": "English",
     "french": "French",
+    "dismiss": "Dismiss",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "institutionLongName": "University Institute for Professional Training and Immersion",
+    "institutionTagline": "Admissions, Academic Records, and Student Services.",
+    "admissionsOffice": "Admissions Office",
+    "adminUser": "Admin User",
+    "technicalAdministrator": "Technical Administrator",
+    "applicant": "Applicant",
     "pagination": {
-      "showing": "Showing {from} to {to} of {total} results",
+      "showing": "Showing {from} to {to} of {total, plural, one {# result} other {# results}}",
       "perPage": "Rows per page",
       "previous": "Previous",
       "next": "Next",
@@ -65,7 +75,10 @@
     "logoutConfirmDescription": "Are you sure you want to sign out of your IUFIP session?",
     "notifications": "Notifications",
     "profile": "Profile",
-    "academicYears": "Academic Years"
+    "academicYears": "Academic Years",
+    "mainNavigation": "Main navigation",
+    "openNavigationMenu": "Open navigation menu",
+    "breadcrumb": "Breadcrumb"
   },
   "auth": {
     "signInTitle": "Sign in to IUFIP",
@@ -96,25 +109,40 @@
     "passwordMinLength": "Password must be at least 8 characters."
   },
   "apply": {
-    "title": "Apply to IUFIP",
+    "title": "Apply to IUFIP International",
     "subtitle": "Create an applicant account to start your application. Confirm your email before you continue.",
+    "fullNameLabel": "Full name",
+    "fullNamePlaceholder": "Amina Diallo",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "name@example.com",
+    "phoneLabel": "Phone number",
+    "phonePlaceholder": "+225 07 00 00 00 00",
+    "passwordLabel": "Password",
+    "confirmPasswordLabel": "Confirm password",
+    "feeNotice": "Note: An application processing fee applies upon submission and is non-refundable.",
+    "submitButton": "Create applicant account",
+    "alreadyHaveAccount": "Already have an account? Sign in",
     "createAccount": "Create an applicant account",
     "haveAccount": "Already have an account?",
     "signIn": "Sign in",
     "signUpTitle": "Create your applicant account",
     "signUpSubtitle": "Use an email address you can access. The next step asks for your confirmation code.",
-    "emailLabel": "Email address",
-    "emailPlaceholder": "name@example.com",
     "invalidEmail": "Enter a valid email address.",
     "verifyTitle": "Confirm your email",
     "verifySubtitle": "Enter the confirmation code for {email}.",
     "verifySubtitleNoEmail": "Enter the confirmation code from your email.",
-    "codeLabel": "Confirmation code",
+    "codeLabel": "Verification code",
     "codeRequired": "Enter the confirmation code.",
-    "verifyButton": "Confirm email",
+    "verifyButton": "Verify & continue",
     "confirmedTitle": "Email confirmation received",
     "confirmedDescription": "Sign in to continue your application.",
-    "goToSignIn": "Continue to sign in"
+    "goToSignIn": "Continue to sign in",
+    "confirmTitle": "Confirm your email",
+    "confirmSubtitle": "Enter the 6-digit verification code sent to your email address.",
+    "codePlaceholder": "123456",
+    "resendCode": "Resend code",
+    "codeResent": "A new verification code has been sent.",
+    "invalidCode": "Please enter a valid 6-digit code."
   },
   "fileUpload": {
     "clickToUpload": "Click to upload",
@@ -228,6 +256,13 @@
     "empty": "No academic years",
     "emptyDescription": "Create an academic year to get started.",
     "loadError": "Failed to load academic years.",
+    "confirmSetActive": "Are you sure you want to set this as the active academic year?",
+    "createError": "We could not create the academic year.",
+    "validation": {
+      "nameRequired": "Name is required (e.g. 2026-2027)",
+      "startDateRequired": "Start date is required",
+      "endDateRequired": "End date is required"
+    },
     "status": {
       "UPCOMING": "Upcoming",
       "ACTIVE": "Active",
@@ -248,7 +283,13 @@
     "noDepartments": "No departments added yet.",
     "empty": "No faculties",
     "emptyDescription": "Create a faculty to start building the academic structure.",
-    "loadError": "Failed to load academic structure."
+    "loadError": "Failed to load academic structure.",
+    "createError": "We could not create this record. Please try again.",
+    "validation": {
+      "nameRequired": "Name is required",
+      "codeRequired": "Code is required",
+      "facultyRequired": "Faculty is required"
+    }
   },
   "teachers": {
     "title": "Teachers",
@@ -269,7 +310,15 @@
     "colStatus": "Status",
     "empty": "No teachers found",
     "emptyDescription": "Add a teacher to get started.",
-    "loadError": "Failed to load teachers."
+    "loadError": "Failed to load teachers.",
+    "createError": "We could not create the teacher.",
+    "validation": {
+      "firstNameRequired": "First name is required",
+      "lastNameRequired": "Last name is required",
+      "invalidEmail": "Enter a valid email address",
+      "phoneRequired": "Phone number is required",
+      "departmentRequired": "Department is required"
+    }
   },
   "teacherStatus": {
     "ACTIVE": "Active",
@@ -300,7 +349,14 @@
     "colSemester": "Semester",
     "empty": "No courses found",
     "emptyDescription": "Add a course to build the curriculum.",
-    "loadError": "Failed to load curriculum."
+    "loadError": "Failed to load curriculum.",
+    "createError": "We could not create the course.",
+    "validation": {
+      "codeRequired": "Code is required",
+      "titleRequired": "Title is required",
+      "creditsMin": "At least 1 credit is required",
+      "departmentRequired": "Department is required"
+    }
   },
   "assignments": {
     "title": "Teaching Assignments",
@@ -320,7 +376,13 @@
     "colActions": "Actions",
     "empty": "No assignments found",
     "emptyDescription": "Assign a teacher to a course to get started.",
-    "loadError": "Failed to load assignments."
+    "loadError": "Failed to load assignments.",
+    "createError": "We could not create the assignment.",
+    "validation": {
+      "teacherRequired": "Teacher is required",
+      "courseRequired": "Course is required",
+      "academicYearRequired": "Academic year is required"
+    }
   },
   "requirements": {
     "title": "Application Requirements",
@@ -344,30 +406,15 @@
     "colActions": "Actions",
     "empty": "No requirements found",
     "emptyDescription": "Add a requirement to configure the application process.",
-    "loadError": "Failed to load requirements."
-  },
-  "apply": {
-    "title": "Apply to IUFIP International",
-    "subtitle": "Create your applicant account to start your online application.",
-    "fullNameLabel": "Full name",
-    "fullNamePlaceholder": "Amina Diallo",
-    "emailLabel": "Personal email address",
-    "emailPlaceholder": "amina.diallo@example.com",
-    "phoneLabel": "Phone number",
-    "phonePlaceholder": "+225 07 00 00 00 00",
-    "passwordLabel": "Password",
-    "confirmPasswordLabel": "Confirm password",
-    "feeNotice": "Note: An application processing fee applies upon submission and is non-refundable.",
-    "submitButton": "Create applicant account",
-    "alreadyHaveAccount": "Already have an account? Sign in",
-    "confirmTitle": "Confirm your email",
-    "confirmSubtitle": "Enter the 6-digit verification code sent to your email address.",
-    "codeLabel": "Verification code",
-    "codePlaceholder": "123456",
-    "verifyButton": "Verify & continue",
-    "resendCode": "Resend code",
-    "codeResent": "A new verification code has been sent.",
-    "invalidCode": "Please enter a valid 6-digit code."
+    "loadError": "Failed to load requirements.",
+    "fileTypesHint": "Comma separated, e.g. pdf,jpg",
+    "createError": "We could not create the requirement.",
+    "validation": {
+      "nameRequired": "Name is required",
+      "descriptionRequired": "Description is required",
+      "fileTypesRequired": "File types are required",
+      "maxSizeMin": "Max size must be at least 1 MB"
+    }
   },
   "applicantDashboard": {
     "title": "My Application",
@@ -688,7 +735,237 @@
     "breakdownEmptyDescription": "Breakdown figures will appear here once records are available."
   },
   "applyForm": {
+    "title": "Online application",
+    "stepProgress": "Step {step} of {total}: {label}",
+    "steps": {
+      "program": "Program",
+      "personal": "Personal",
+      "contacts": "Contacts",
+      "education": "Education",
+      "review": "Review"
+    },
+    "programLabel": "Program",
+    "levelLabel": "Level",
+    "trainingModeLabel": "Training mode",
+    "trainingModeDefault": "In-person",
+    "academicYearLabel": "Academic year",
+    "firstNameLabel": "First name",
+    "lastNameLabel": "Last name",
+    "dateOfBirthLabel": "Date of birth",
+    "nationalityLabel": "Nationality",
+    "idNumberLabel": "National ID / Passport number",
+    "emailLabel": "Email address",
+    "phoneLabel": "Phone number",
+    "addressLabel": "Residential address",
+    "emergencyNameLabel": "Emergency contact name",
+    "emergencyPhoneLabel": "Emergency contact phone",
+    "previousSchoolLabel": "Previous school / institution",
+    "highestDiplomaLabel": "Highest diploma obtained",
+    "graduationYearLabel": "Graduation year",
+    "reviewProgramLabel": "Program:",
+    "reviewApplicantLabel": "Applicant:",
+    "reviewContactLabel": "Contact:",
+    "reviewEducationLabel": "Education:",
     "saveDraft": "Save draft",
-    "draftSaved": "Program choices saved for this session. Personal details are not stored in your browser."
+    "draftSaved": "Program choices saved for this session. Personal details are not stored in your browser.",
+    "continue": "Continue",
+    "submitApplication": "Submit application"
+  },
+  "admissionsQueue": {
+    "title": "Admissions queue",
+    "searchPlaceholder": "Search by name or reference...",
+    "allPrograms": "All programs",
+    "allStatuses": "All statuses",
+    "colReference": "Reference",
+    "colApplicant": "Applicant",
+    "colProgram": "Program",
+    "colMode": "Mode",
+    "colStatus": "Status",
+    "colActions": "Actions",
+    "review": "Review",
+    "status": {
+      "received": "Received",
+      "under_review": "Under review",
+      "awaiting_information": "Awaiting information",
+      "interview": "Interview",
+      "admitted": "Admitted",
+      "not_admitted": "Not admitted"
+    }
+  },
+  "applicationReview": {
+    "breadcrumbFallback": "Review",
+    "summary": "ISS · L1 · {mode} · 2026-2027",
+    "trainingModeValue": "In-person",
+    "documentVerification": "Document verification",
+    "docStatus": {
+      "pending": "Pending",
+      "verified": "Verified",
+      "rejected": "Rejected"
+    },
+    "verify": "Verify",
+    "reject": "Reject",
+    "actionsTitle": "Review actions & decision",
+    "requestInformation": "Request information",
+    "inviteInterview": "Invite to interview",
+    "admitApplicant": "Admit applicant",
+    "notAdmitted": "Not admitted",
+    "status": {
+      "under_review": "Under review",
+      "awaiting_information": "Awaiting information",
+      "interview": "Invited to interview",
+      "admitted": "Admitted",
+      "not_admitted": "Not admitted",
+      "awaiting_decision": "Awaiting decision"
+    },
+    "infoDialogTitle": "Request more information",
+    "infoDialogDescription": "The applicant will be notified to upload the missing or corrected document.",
+    "messageLabel": "Message to applicant",
+    "messagePlaceholder": "Please re-upload a clearer copy of your transcripts.",
+    "sendRequest": "Send request",
+    "interviewDialogTitle": "Invite to interview or test",
+    "sendInvitation": "Send invitation",
+    "dateTimeLabel": "Date & time",
+    "locationLabel": "Location or video link",
+    "locationPlaceholder": "Room B2 or https://meet.iufip.edu/..."
+  },
+  "registrations": {
+    "title": "Registration validation queue",
+    "colReference": "Reference",
+    "colApplicant": "Applicant",
+    "colProgramCohort": "Program / Cohort",
+    "colStudentId": "Student ID",
+    "colStatus": "Status",
+    "colActions": "Actions",
+    "status": {
+      "pending": "Pending",
+      "incomplete": "Incomplete",
+      "validated": "Validated"
+    },
+    "validate": "Validate",
+    "markIncomplete": "Incomplete"
+  },
+  "bulkImport": {
+    "title": "Bulk import current students",
+    "description": "Download the template, upload your student list, and review row-by-row validation before committing.",
+    "downloadTemplate": "Download template",
+    "uploadTitle": "Upload student spreadsheet",
+    "uploadHint": "Accepted formats: .xlsx, .xls, .csv (max 10 MB)",
+    "validationPreview": "Validation preview ({filename})",
+    "confirmImport": "Confirm import",
+    "importCompleted": "Import completed",
+    "colRow": "Row",
+    "colStudentId": "Student ID",
+    "colFullName": "Full name",
+    "colProgram": "Program",
+    "colValidation": "Validation",
+    "valid": "Valid",
+    "invalidRow": "Invalid row",
+    "duplicateEmail": "Duplicate email address"
+  },
+  "students": {
+    "title": "Students",
+    "searchPlaceholder": "Search by student ID or name...",
+    "allPrograms": "All programs",
+    "colStudentId": "Student ID",
+    "colFullName": "Full name",
+    "colProgramLevel": "Program / Level",
+    "colCohortGroup": "Cohort / Group",
+    "colStatus": "Status",
+    "colActions": "Actions",
+    "viewFile": "View file",
+    "status": {
+      "active": "Active",
+      "suspended": "Suspended"
+    }
+  },
+  "studentFile": {
+    "breadcrumbFallback": "Student file",
+    "active": "Active",
+    "summary": "{program} · {level} · Cohort {cohort} · Group {group}",
+    "tabs": {
+      "profile": "Profile",
+      "enrolment": "Enrolment",
+      "documents": "Documents",
+      "history": "History"
+    },
+    "personalProfile": "Personal profile",
+    "studentIdLabel": "Student ID:",
+    "emailLabel": "Email:",
+    "phoneLabel": "Phone:",
+    "currentEnrolment": "Current enrolment",
+    "academicYearLabel": "Academic year:",
+    "programLabel": "Program:",
+    "programValue": "ISS (L1 — In-person)",
+    "cohortGroupLabel": "Cohort / Group:",
+    "uploadedDocuments": "Uploaded documents",
+    "documentsSummary": "Highest Diploma, Academic Transcripts, National ID Card (Verified)",
+    "historyTitle": "Enrolment & status history",
+    "historyValidated": "2026-12-18 — Registration validated · Student ID assigned",
+    "historyAdmitted": "2026-12-15 — Admitted to ISS L1"
+  },
+  "admissionLetter": {
+    "title": "Admission letter",
+    "admitted": "Admitted",
+    "downloadPrint": "Download / Print PDF",
+    "reference": "Reference: {reference}",
+    "academicYear": "Academic year: {year}",
+    "academicYearLabel": "Academic year:",
+    "salutation": "Dear {name},",
+    "bodyIntroBefore": "We are pleased to inform you that your application to",
+    "bodyIntroAfter": "has been approved. You are hereby admitted to the following program:",
+    "programLabel": "Program:",
+    "programValue": "ISS (Bachelor — Level L1)",
+    "trainingModeLabel": "Training mode:",
+    "trainingModeValue": "In-person",
+    "registrationInstruction": "Please complete your administrative registration in your applicant portal to receive your official Student ID and class schedule.",
+    "signOffOffice": "Admissions and Registration Office"
+  },
+  "completeRegistration": {
+    "title": "Complete registration",
+    "subtitle": "Confirm your details, accept the Institute's rules, and submit for administrative validation.",
+    "badge": "Admitted · ISS L1",
+    "detailsTitle": "Confirm personal & contact details",
+    "phoneLabel": "Phone number",
+    "emergencyContactLabel": "Emergency contact",
+    "documentTitle": "Remaining registration document",
+    "medicalLabel": "Medical / Insurance Certificate (Optional)",
+    "selectedFile": "Selected: {filename}",
+    "confirmLabel": "I confirm that all provided information is accurate and I accept the academic and administrative rules of IUFIP International.",
+    "submit": "Submit registration"
+  },
+  "studentCourses": {
+    "title": "My program & courses",
+    "summary": "{program} · {level} · Cohort {cohort} · Group {group} · Semester {semester}",
+    "registered": "Registered · {studentId}",
+    "programLabel": "Program",
+    "cohortGroupLabel": "Cohort / Group",
+    "semesterCreditsLabel": "Semester credits",
+    "colUe": "UE",
+    "colSubject": "Subject",
+    "colTeacher": "Teacher",
+    "colCoefficient": "Coeff.",
+    "colCredits": "Credits"
+  },
+  "applyDocuments": {
+    "title": "Required documents",
+    "description": "Upload the documents required for your selected program. Accepted formats: PDF, JPG, PNG.",
+    "mandatory": "Mandatory",
+    "optional": "Optional",
+    "diplomaName": "Highest Diploma / Certificate",
+    "diplomaDescription": "Scanned copy of your latest academic diploma.",
+    "transcriptsName": "Academic Transcripts",
+    "transcriptsDescription": "Official grade transcripts from your previous institution.",
+    "identityName": "National ID Card or Passport",
+    "identityDescription": "Valid government-issued identification document.",
+    "photoName": "Passport Photo",
+    "photoDescription": "Recent colour passport-size photograph.",
+    "feeProofName": "Application Fee Payment Proof",
+    "feeProofDescription": "Bank receipt or transfer confirmation for the processing fee.",
+    "uploadHint": "Max {size} MB ({formats})",
+    "submit": "Submit documents"
+  },
+  "dashboardHome": {
+    "foundationTitle": "M1 Foundation",
+    "ready": "Ready"
   }
 }

@@ -79,7 +79,10 @@ export function AppShell({
         )}
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-2" aria-label="Main navigation">
+      <nav
+        className="flex-1 space-y-1 overflow-y-auto px-3 py-2"
+        aria-label={t("mainNavigation")}
+      >
         {navItems.map((item) => {
           const fullHref = `/${locale}${item.href}`;
           const active = pathname === fullHref || pathname.startsWith(`${fullHref}/`);
@@ -151,12 +154,15 @@ export function AppShell({
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              aria-label="Open navigation menu"
+              aria-label={t("openNavigationMenu")}
               className="shrink-0 rounded-lg p-2 text-[var(--iufip-text)] hover:bg-[var(--iufip-input-bg)] lg:hidden cursor-pointer"
             >
               <HugeiconsIcon icon={Menu01Icon} size={20} strokeWidth={1.75} />
             </button>
-            <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 text-sm">
+            <nav
+              aria-label={t("breadcrumb")}
+              className="flex min-w-0 items-center gap-2 text-sm"
+            >
               <span className="hidden shrink-0 font-medium text-[var(--iufip-text-muted)] sm:inline">
                 IUFIP
               </span>

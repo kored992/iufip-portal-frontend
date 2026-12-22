@@ -10,13 +10,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { academicYearsService } from "../services/academic-years-service";
 
-const schema = z.object({
-  name: z.string().min(4, "Name is required (e.g. 2026-2027)"),
-  startDate: z.string().min(1, "Start date is required"),
-  endDate: z.string().min(1, "End date is required"),
-});
-
-type FormValues = z.infer<typeof schema>;
+type FormValues = {
+  name: string;
+  startDate: string;
+  endDate: string;
+};
 
 interface CreateYearDialogProps {
   open: boolean;
@@ -26,6 +24,11 @@ interface CreateYearDialogProps {
 
 export function CreateYearDialog({ open, onClose, onCreated }: CreateYearDialogProps) {
   const t = useTranslations("academicYears");
+  const schema = z.object({
+    name: z.string().min(4, t("validation.nameRequired")),
+    startDate: z.string().min(1, t("validation.startDateRequired")),
+    endDate: z.string().min(1, t("validation.endDateRequired")),
+  });
   const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm<FormValues>({
     resolver: zodResolver(schema),
   });
@@ -37,7 +40,7 @@ export function CreateYearDialog({ open, onClose, onCreated }: CreateYearDialogP
       onCreated();
       onClose();
     } catch {
-      alert("Failed to create");
+      alert(t("createError"));
     }
   };
 

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { AppShell } from "@/components/layout/app-shell";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -15,7 +16,7 @@ interface ImportRowResult {
   fullName: string;
   program: string;
   status: "valid" | "error";
-  error?: string;
+  errorKey?: "duplicateEmail";
 }
 
 const MOCK_PREVIEW: ImportRowResult[] = [
@@ -34,11 +35,14 @@ const MOCK_PREVIEW: ImportRowResult[] = [
     fullName: "Paul Yao",
     program: "AHRM · L2",
     status: "error",
-    error: "Duplicate email address",
+    errorKey: "duplicateEmail",
   },
 ];
 
 export default function BulkImportPage() {
+  const t = useTranslations("bulkImport");
+  const tNav = useTranslations("nav");
+  const tCommon = useTranslations("common");
   const [file, setFile] = React.useState<File | null>(null);
   const [imported, setImported] = React.useState(false);
 
@@ -57,32 +61,34 @@ export default function BulkImportPage() {
   const columns: ColumnDef<ImportRowResult>[] = [
     {
       key: "rowNumber",
-      header: "Row",
+      header: t("colRow"),
       cell: (r) => <span className="font-medium">#{r.rowNumber}</span>,
     },
     {
       key: "studentId",
-      header: "Student ID",
+      header: t("colStudentId"),
       cell: (r) => r.studentId,
     },
     {
       key: "fullName",
-      header: "Full Name",
+      header: t("colFullName"),
       cell: (r) => r.fullName,
     },
     {
       key: "program",
-      header: "Program",
+      header: t("colProgram"),
       cell: (r) => r.program,
     },
     {
       key: "status",
-      header: "Validation",
+      header: t("colValidation"),
       cell: (r) =>
         r.status === "valid" ? (
-          <Badge variant="success">Valid</Badge>
+          <Badge variant="success">{t("valid")}</Badge>
         ) : (
-          <Badge variant="error">{r.error ?? "Invalid row"}</Badge>
+          <Badge variant="error">
+            {r.errorKey ? t(r.errorKey) : t("invalidRow")}
+          </Badge>
         ),
     },
   ];
@@ -90,33 +96,32 @@ export default function BulkImportPage() {
   return (
     <AppShell
       userRole="ADMISSIONS"
-      userName="Admissions Office"
-      breadcrumbs={[{ label: "Bulk Import" }]}
+      userName={tCommon("admissionsOffice")}
+      breadcrumbs={[{ label: tNav("bulkImport") }]}
     >
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-[28px] font-semibold leading-[36px] text-[var(--iufip-text)]">
-              Bulk Import Current Students
+              {t("title")}
             </h1>
             <p className="text-sm text-[var(--iufip-text-secondary)]">
-              Download the template, upload your student list, and review
-              row-by-row validation before committing.
+              {t("description")}
             </p>
           </div>
           <Button variant="secondary" onClick={downloadTemplate}>
-            Download template
+            {t("downloadTemplate")}
           </Button>
         </div>
 
         <Card className="space-y-4">
           <CardHeader className="mb-0">
-            <CardTitle>Upload Student Spreadsheet</CardTitle>
+            <CardTitle>{t("uploadTitle")}</CardTitle>
           </CardHeader>
           <FileUpload
             accept=".xlsx,.xls,.csv"
             maxSizeMB={10}
-            hint="Accepted formats: .xlsx, .xls, .csv (max 10 MB)"
+            hint={t("uploadHint")}
             onFileSelect={(f) => {
               setFile(f);
               setImported(false);
@@ -128,14 +133,14 @@ export default function BulkImportPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold text-[var(--iufip-text)]">
-                Validation Preview ({file.name})
+                {t("validationPreview", { filename: file.name })}
               </h2>
               <Button
                 variant="workflow"
                 disabled={imported}
                 onClick={() => setImported(true)}
               >
-                {imported ? "Import completed" : "Confirm import"}
+                {imported ? t("importCompleted") : t("confirmImport")}
               </Button>
             </div>
             <DataTable

@@ -11,16 +11,14 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { curriculumService } from "../services/curriculum-service";
 
-const schema = z.object({
-  code: z.string().min(3, "Code is required"),
-  title: z.string().min(3, "Title is required"),
-  credits: z.number().min(1, "At least 1 credit"),
-  departmentId: z.string().min(1, "Department is required"),
-  level: z.enum(["100", "200", "300", "400", "500"]),
-  semester: z.enum(["FIRST", "SECOND"]),
-});
-
-type FormValues = z.infer<typeof schema>;
+type FormValues = {
+  code: string;
+  title: string;
+  credits: number;
+  departmentId: string;
+  level: "100" | "200" | "300" | "400" | "500";
+  semester: "FIRST" | "SECOND";
+};
 
 interface AddCourseDialogProps {
   open: boolean;
@@ -31,6 +29,14 @@ interface AddCourseDialogProps {
 
 export function AddCourseDialog({ open, onClose, onCreated, departments }: AddCourseDialogProps) {
   const t = useTranslations("curriculum");
+  const schema = z.object({
+    code: z.string().min(3, t("validation.codeRequired")),
+    title: z.string().min(3, t("validation.titleRequired")),
+    credits: z.number().min(1, t("validation.creditsMin")),
+    departmentId: z.string().min(1, t("validation.departmentRequired")),
+    level: z.enum(["100", "200", "300", "400", "500"]),
+    semester: z.enum(["FIRST", "SECOND"]),
+  });
   const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: { level: "100", semester: "FIRST", credits: 3 }
@@ -43,7 +49,7 @@ export function AddCourseDialog({ open, onClose, onCreated, departments }: AddCo
       onCreated();
       onClose();
     } catch {
-      alert("Failed to create");
+      alert(t("createError"));
     }
   };
 

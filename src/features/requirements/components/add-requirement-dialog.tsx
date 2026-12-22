@@ -9,15 +9,13 @@ import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { requirementsService } from "../services/requirements-service";
 
-const schema = z.object({
-  name: z.string().min(3, "Name is required"),
-  description: z.string().min(5, "Description is required"),
-  isMandatory: z.boolean(),
-  allowedFileTypes: z.string().min(1, "File types are required"),
-  maxSizeMB: z.number().min(1, "Max size must be at least 1MB"),
-});
-
-type FormValues = z.infer<typeof schema>;
+type FormValues = {
+  name: string;
+  description: string;
+  isMandatory: boolean;
+  allowedFileTypes: string;
+  maxSizeMB: number;
+};
 
 interface AddRequirementDialogProps {
   open: boolean;
@@ -31,6 +29,13 @@ export function AddRequirementDialog({
   onCreated,
 }: AddRequirementDialogProps) {
   const t = useTranslations("requirements");
+  const schema = z.object({
+    name: z.string().min(3, t("validation.nameRequired")),
+    description: z.string().min(5, t("validation.descriptionRequired")),
+    isMandatory: z.boolean(),
+    allowedFileTypes: z.string().min(1, t("validation.fileTypesRequired")),
+    maxSizeMB: z.number().min(1, t("validation.maxSizeMin")),
+  });
   const {
     register,
     handleSubmit,
@@ -57,7 +62,7 @@ export function AddRequirementDialog({
       onCreated();
       onClose();
     } catch {
-      alert("Failed to create");
+      alert(t("createError"));
     }
   };
 
@@ -95,7 +100,7 @@ export function AddRequirementDialog({
             label={t("allowedFileTypes")}
             {...register("allowedFileTypes")}
             error={errors.allowedFileTypes?.message}
-            hint="Comma separated, e.g. pdf,jpg"
+            hint={t("fileTypesHint")}
           />
           <Input
             label={t("maxSize")}

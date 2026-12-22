@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 import * as React from "react";
 
 export type ToastVariant = "success" | "error" | "info";
@@ -26,6 +27,7 @@ const accentClasses: Record<ToastVariant, string> = {
 };
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
+  const tCommon = useTranslations("common");
   const [toasts, setToasts] = React.useState<ToastItem[]>([]);
 
   const push = React.useCallback((input: ToastInput) => {
@@ -71,7 +73,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => dismiss(t.id)}
-                aria-label="Dismiss"
+                aria-label={tCommon("dismiss")}
                 className="rounded px-1 text-[var(--iufip-text-muted)] hover:text-[var(--iufip-text)]"
               >
                 ×

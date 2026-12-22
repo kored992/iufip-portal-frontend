@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { AppShell } from "@/components/layout/app-shell";
 import { DataTable, type ColumnDef } from "@/components/ui/data-table";
 import { Badge, type BadgeVariant } from "@/components/ui/badge";
@@ -41,13 +42,16 @@ const INITIAL_REGISTRATIONS: RegistrationRow[] = [
   },
 ];
 
-const STATUS_META: Record<RegStatus, { label: string; variant: BadgeVariant }> = {
-  pending: { label: "Pending", variant: "warning" },
-  incomplete: { label: "Incomplete", variant: "error" },
-  validated: { label: "Validated", variant: "success" },
+const STATUS_VARIANTS: Record<RegStatus, BadgeVariant> = {
+  pending: "warning",
+  incomplete: "error",
+  validated: "success",
 };
 
 export default function RegistrationValidationQueuePage() {
+  const t = useTranslations("registrations");
+  const tNav = useTranslations("nav");
+  const tCommon = useTranslations("common");
   const [rows, setRows] = React.useState<RegistrationRow[]>(INITIAL_REGISTRATIONS);
 
   const validateRow = (id: string) => {
@@ -73,35 +77,36 @@ export default function RegistrationValidationQueuePage() {
   const columns: ColumnDef<RegistrationRow>[] = [
     {
       key: "reference",
-      header: "Reference",
+      header: t("colReference"),
       cell: (r) => <span className="font-medium">{r.reference}</span>,
     },
     {
       key: "applicantName",
-      header: "Applicant",
+      header: t("colApplicant"),
       cell: (r) => r.applicantName,
     },
     {
       key: "program",
-      header: "Program / Cohort",
+      header: t("colProgramCohort"),
       cell: (r) => `${r.program} · ${r.level} (${r.cohort})`,
     },
     {
       key: "studentId",
-      header: "Student ID",
+      header: t("colStudentId"),
       cell: (r) => r.studentId ?? "—",
     },
     {
       key: "status",
-      header: "Status",
-      cell: (r) => {
-        const meta = STATUS_META[r.status];
-        return <Badge variant={meta.variant}>{meta.label}</Badge>;
-      },
+      header: t("colStatus"),
+      cell: (r) => (
+        <Badge variant={STATUS_VARIANTS[r.status]}>
+          {t(`status.${r.status}`)}
+        </Badge>
+      ),
     },
     {
       key: "actions",
-      header: "Actions",
+      header: t("colActions"),
       cell: (r) => (
         <div className="flex items-center gap-2">
           <Button
@@ -110,7 +115,7 @@ export default function RegistrationValidationQueuePage() {
             disabled={r.status === "validated"}
             onClick={() => validateRow(r.id)}
           >
-            Validate
+            {t("validate")}
           </Button>
           <Button
             size="sm"
@@ -118,7 +123,7 @@ export default function RegistrationValidationQueuePage() {
             disabled={r.status === "validated"}
             onClick={() => markIncomplete(r.id)}
           >
-            Incomplete
+            {t("markIncomplete")}
           </Button>
         </div>
       ),
@@ -128,12 +133,12 @@ export default function RegistrationValidationQueuePage() {
   return (
     <AppShell
       userRole="ADMISSIONS"
-      userName="Admissions Office"
-      breadcrumbs={[{ label: "Registration Validation" }]}
+      userName={tCommon("admissionsOffice")}
+      breadcrumbs={[{ label: tNav("registrationValidation") }]}
     >
       <div className="space-y-6">
         <h1 className="text-[28px] font-semibold leading-[36px] text-[var(--iufip-text)]">
-          Registration Validation Queue
+          {t("title")}
         </h1>
         <DataTable rows={rows} columns={columns} rowKey={(r) => r.id} />
       </div>

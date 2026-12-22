@@ -65,6 +65,7 @@ function resolveContext(pathname: string): WorkspaceContext {
 export function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const tNav = useTranslations("nav");
+  const tCommon = useTranslations("common");
   const context = React.useMemo(() => resolveContext(pathname), [pathname]);
 
   const breadcrumbs = React.useMemo(() => {
@@ -117,10 +118,19 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     return [{ label: tNav("dashboard"), href: "/dashboard" }];
   }, [context, tNav]);
 
+  const roleUserName =
+    context.role === "APPLICANT"
+      ? tCommon("applicant")
+      : context.role === "ADMISSIONS"
+        ? tCommon("admissionsOffice")
+        : context.role === "TECH_ADMIN"
+          ? tCommon("adminUser")
+          : WORKSPACE_USER_NAMES[context.role] ?? tCommon("adminUser");
+
   return (
     <AppShell
       userRole={context.role}
-      userName={WORKSPACE_USER_NAMES[context.role] ?? "Admin User"}
+      userName={roleUserName}
       breadcrumbs={breadcrumbs}
     >
       {children}

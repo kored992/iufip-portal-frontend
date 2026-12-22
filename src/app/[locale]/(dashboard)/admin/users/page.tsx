@@ -7,10 +7,11 @@ import { useTranslations } from "next-intl";
 
 export default function AdminUsersPage() {
   const t = useTranslations("nav");
+  const tCommon = useTranslations("common");
   return (
     <AppShell
       userRole="TECH_ADMIN"
-      userName="Technical Administrator"
+      userName={tCommon("technicalAdministrator")}
       breadcrumbs={[{ label: t("users") }]}
     >
       <ToastProvider>

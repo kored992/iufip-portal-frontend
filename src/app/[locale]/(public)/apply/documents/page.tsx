@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,8 +10,8 @@ import { FileUpload } from "@/components/forms/file-upload";
 
 interface ProgramRequirement {
   id: string;
-  name: string;
-  description: string;
+  nameKey: string;
+  descriptionKey: string;
   mandatory: boolean;
   accept: string;
   maxSizeMB: number;
@@ -20,40 +20,40 @@ interface ProgramRequirement {
 const DEFAULT_REQUIREMENTS: ProgramRequirement[] = [
   {
     id: "diploma",
-    name: "Highest Diploma / Certificate",
-    description: "Scanned copy of your latest academic diploma.",
+    nameKey: "diplomaName",
+    descriptionKey: "diplomaDescription",
     mandatory: true,
     accept: ".pdf,.jpg,.jpeg,.png",
     maxSizeMB: 5,
   },
   {
     id: "transcripts",
-    name: "Academic Transcripts",
-    description: "Official grade transcripts from your previous institution.",
+    nameKey: "transcriptsName",
+    descriptionKey: "transcriptsDescription",
     mandatory: true,
     accept: ".pdf,.jpg,.jpeg,.png",
     maxSizeMB: 10,
   },
   {
     id: "identity",
-    name: "National ID Card or Passport",
-    description: "Valid government-issued identification document.",
+    nameKey: "identityName",
+    descriptionKey: "identityDescription",
     mandatory: true,
     accept: ".pdf,.jpg,.jpeg,.png",
     maxSizeMB: 5,
   },
   {
     id: "photo",
-    name: "Passport Photo",
-    description: "Recent colour passport-size photograph.",
+    nameKey: "photoName",
+    descriptionKey: "photoDescription",
     mandatory: true,
     accept: ".jpg,.jpeg,.png",
     maxSizeMB: 2,
   },
   {
     id: "fee-proof",
-    name: "Application Fee Payment Proof",
-    description: "Bank receipt or transfer confirmation for the processing fee.",
+    nameKey: "feeProofName",
+    descriptionKey: "feeProofDescription",
     mandatory: true,
     accept: ".pdf,.jpg,.jpeg,.png",
     maxSizeMB: 5,
@@ -62,6 +62,8 @@ const DEFAULT_REQUIREMENTS: ProgramRequirement[] = [
 
 export default function ApplicationDocumentsPage() {
   const locale = useLocale();
+  const t = useTranslations("applyDocuments");
+  const tCommon = useTranslations("common");
   const router = useRouter();
   const [files, setFiles] = React.useState<Record<string, File | null>>({});
 
@@ -80,11 +82,10 @@ export default function ApplicationDocumentsPage() {
       <div className="mx-auto max-w-3xl space-y-6">
         <div>
           <h1 className="text-[28px] font-semibold leading-[36px] text-[var(--iufip-text)]">
-            Required Documents
+            {t("title")}
           </h1>
           <p className="text-sm text-[var(--iufip-text-secondary)]">
-            Upload the documents required for your selected program. Accepted
-            formats: PDF, JPG, PNG.
+            {t("description")}
           </p>
         </div>
 
@@ -93,20 +94,23 @@ export default function ApplicationDocumentsPage() {
             <Card key={req.id} className="space-y-4">
               <CardHeader className="mb-0 flex-row items-center justify-between gap-2">
                 <div>
-                  <CardTitle>{req.name}</CardTitle>
+                  <CardTitle>{t(req.nameKey)}</CardTitle>
                   <p className="mt-1 text-xs text-[var(--iufip-text-secondary)]">
-                    {req.description}
+                    {t(req.descriptionKey)}
                   </p>
                 </div>
                 <Badge variant={req.mandatory ? "info" : "neutral"}>
-                  {req.mandatory ? "Mandatory" : "Optional"}
+                  {req.mandatory ? t("mandatory") : t("optional")}
                 </Badge>
               </CardHeader>
 
               <FileUpload
                 accept={req.accept}
                 maxSizeMB={req.maxSizeMB}
-                hint={`Max ${req.maxSizeMB} MB (${req.accept})`}
+                hint={t("uploadHint", {
+                  size: req.maxSizeMB,
+                  formats: req.accept,
+                })}
                 onFileSelect={(file) =>
                   setFiles((prev) => ({ ...prev, [req.id]: file }))
                 }
@@ -120,14 +124,14 @@ export default function ApplicationDocumentsPage() {
               variant="neutral"
               onClick={() => router.push(`/${locale}/apply/form`)}
             >
-              Back
+              {tCommon("back")}
             </Button>
             <Button
               type="submit"
               variant="workflow"
               disabled={!allMandatoryUploaded}
             >
-              Submit documents
+              {t("submit")}
             </Button>
           </div>
         </form>
